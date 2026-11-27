@@ -207,8 +207,15 @@
   ];
 
   function matchesTerms(project, terms) {
-    const title = (project.name || "").toLowerCase();
+    const title = ((project.name || "") + " " + (project.nameKo || "")).toLowerCase();
     return terms.some(t => title.includes(t.toLowerCase()));
+  }
+
+  function getProjectTitle(p) {
+    if (currentLang === "ko" && p && p.nameKo) {
+      return p.nameKo;
+    }
+    return (p && p.name) || "";
   }
 
   function translateDomain(dom) {
@@ -373,7 +380,7 @@
       const pct = total ? ((items.length / total) * 100).toFixed(1) : "0.0";
       const examplesHtml = items.slice(0, 2).map(p => `
         <div>
-          <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(p.name)}</button>
+          <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(getProjectTitle(p))}</button>
           <span class="example-meta">${esc(p.school)} · ${p.y}</span>
         </div>
       `).join("") || `<span class="example-meta">${ko ? "해당 범위 내 일치 제목 없음" : "此範圍內無符合題名"}</span>`;
@@ -466,7 +473,7 @@
         <div class="cooccur-list">
           ${matched.slice(0, 6).map(p => `
             <div class="cooccur-item">
-              <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(p.name)}</button>
+              <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(getProjectTitle(p))}</button>
               <span class="example-meta">${esc(p.school)} · ${esc(translateDomain(p.domain))} · ${p.y}</span>
             </div>
           `).join("")}
@@ -600,7 +607,7 @@
     el("#emiBizList").innerHTML = emiList.length
       ? emiList.slice(0, 5).map(p => `
           <div class="emi-preview-row">
-            <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(p.name)}</button>
+            <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(getProjectTitle(p))}</button>
             <span class="example-meta">${esc(p.school)} · ${esc(translateDomain(p.domain))} · ${p.y}</span>
           </div>
         `).join("")
@@ -623,7 +630,7 @@
       if (yVal !== "all" && String(p.y) !== yVal) return false;
       if (kwObj && !matchesTerms(p, kwObj.terms)) return false;
       if (q) {
-        const hay = `${p.school} ${p.dept} ${p.teacher} ${p.name} ${translateDomain(p.domain)}`.toLowerCase();
+        const hay = `${p.school} ${p.dept} ${p.teacher} ${p.name} ${p.nameKo || ""} ${translateDomain(p.domain)}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -660,7 +667,7 @@
           <td><span class="p-tag sub">${esc(col2)}</span></td>
           <td><strong>${esc(p.school)}</strong><br><small style="color:var(--ink-mute);">${esc(p.dept)}</small></td>
           <td>${esc(p.teacher)} <small style="color:var(--ink-mute);">${esc(p.title)}</small></td>
-          <td><button type="button" class="p-name" data-open-id="${esc(p.id)}">${esc(p.name)}</button></td>
+          <td><button type="button" class="p-name" data-open-id="${esc(p.id)}">${esc(ko && p.nameKo ? p.nameKo : p.name)}</button>${ko && p.nameKo ? `<div class="p-name-orig">${esc(p.name)}</div>` : ""}</td>
           <td><span class="${p.download === "可下載" ? "status-open" : "status-embargo"}">${esc(translateDownload(p.download))}</span></td>
         </tr>
       `;
@@ -719,7 +726,7 @@
             ${activeCluster === t.id ? (ko ? "전체 보기 해제" : "取消高亮") : (ko ? "3D 성도에서 강조" : "於 3D 星圖高亮")}
           </button>
           <div class="cluster-reps">
-            ${reps.map(r => `<button type="button" class="example-btn" data-open-id="${esc(r.id)}">${esc(r.name)}</button>`).join("")}
+            ${reps.map(r => `<button type="button" class="example-btn" data-open-id="${esc(r.id)}">${esc(getProjectTitle(r))}</button>`).join("")}
           </div>
         </article>
       `;
@@ -914,7 +921,7 @@
         <div class="cooccur-list">
           ${items.slice(0, 6).map(p => `
             <div class="cooccur-item">
-              <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(p.name)}</button>
+              <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(getProjectTitle(p))}</button>
               <span class="example-meta">${esc(p.school)} · ${esc(translateDomain(p.domain))} · ${p.y}</span>
             </div>
           `).join("")}
@@ -1246,7 +1253,7 @@
 
       if (query) {
         const corpus = [
-          p.school, p.dept, p.teacher, p.name, p.domain,
+          p.school, p.dept, p.teacher, p.name, p.nameKo || "", p.domain,
           translateDomain(p.domain), p.schoolType, translateSchoolType(p.schoolType),
           p.type, translateType(p.type), p.pedagogy, translatePedagogy(p.pedagogy)
         ].join(" ").toLowerCase();
@@ -1258,7 +1265,7 @@
     if (sortBy === "school") {
       filtered.sort((a, b) => a.school.localeCompare(b.school) || b.y - a.y);
     } else if (sortBy === "name") {
-      filtered.sort((a, b) => a.name.localeCompare(b.name));
+      filtered.sort((a, b) => getProjectTitle(a).localeCompare(getProjectTitle(b)));
     }
 
     currentPage = 1;
@@ -1310,7 +1317,7 @@
         <td><span class="p-tag">${p.y}</span></td>
         <td><span class="p-tag sub">${esc(translateDomain(p.domain))}</span></td>
         <td><strong>${esc(p.school)}</strong><br><small style="color:var(--ink-mute);">${esc(p.teacher)} (${esc(p.dept)})</small></td>
-        <td><button type="button" class="p-name" data-open-id="${esc(p.id)}">${esc(p.name)}</button></td>
+        <td><button type="button" class="p-name" data-open-id="${esc(p.id)}">${esc(ko && p.nameKo ? p.nameKo : p.name)}</button>${ko && p.nameKo ? `<div class="p-name-orig">${esc(p.name)}</div>` : ""}</td>
         <td><span class="p-tag">${esc(translateType(p.type))}</span><br><small style="color:var(--ink-mute);">${esc(translatePedagogy(p.pedagogy))}</small></td>
         <td><span class="${p.download === "可下載" ? "status-open" : "status-embargo"}">${esc(translateDownload(p.download))}</span></td>
       </tr>
@@ -1326,7 +1333,11 @@
     const clObj = clId !== undefined ? (topicData.topics || []).find(t => t.id === clId) : null;
 
     el("#modalDomain").textContent = `${p.y}${ko ? "년" : "年度"} · ${translateDomain(p.domain)}`;
-    el("#modalTitle").textContent = p.name;
+    if (ko && p.nameKo) {
+      el("#modalTitle").innerHTML = `${esc(p.nameKo)}<div class="modal-title-orig">${esc(p.name)}</div>`;
+    } else {
+      el("#modalTitle").textContent = p.name;
+    }
     el("#modalTeacher").textContent = `${p.teacher} (${p.title})`;
     el("#modalSchoolDept").textContent = `${p.school} · ${p.dept} (${translateSchoolType(p.schoolType)})`;
     el("#modalYear").textContent = `${p.yearText} · ${p.tYear}${ko ? "년차" : "年期"}`;
@@ -1760,16 +1771,21 @@
     el("#exportCsvBtn").addEventListener("click", () => {
       const ko = currentLang === "ko";
       const headers = ko
-        ? ["ID", "연도", "원본학문분야", "대학구분", "대학명", "학과", "연구자", "직급", "과제명", "AI유형(탐색)", "교수법(탐색)", "EMI", "공개상태", "공개일"]
+        ? ["ID", "연도", "원본학문분야", "대학구분", "대학명", "학과", "연구자", "직급", "과제명(한국어)", "원문과제명(번체)", "AI유형(탐색)", "교수법(탐색)", "EMI", "공개상태", "공개일"]
         : ["計畫ID", "年度", "原始學門", "學校體系", "學校名稱", "系所", "主持人", "職稱", "計畫名稱", "AI類型(探索)", "教學法(探索)", "EMI", "報告狀態", "公開日期"];
 
       const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const rows = filtered.map(p => [
+      const rows = filtered.map(p => (ko ? [
+        p.id, p.y, translateDomain(p.domain), translateSchoolType(p.schoolType),
+        p.school, p.dept, p.teacher, p.title, p.nameKo || p.name, p.name,
+        translateType(p.type), translatePedagogy(p.pedagogy),
+        p.isEmi ? "Y" : "N", translateDownload(p.download), p.pubDate
+      ] : [
         p.id, p.y, translateDomain(p.domain), translateSchoolType(p.schoolType),
         p.school, p.dept, p.teacher, p.title, p.name,
         translateType(p.type), translatePedagogy(p.pedagogy),
         p.isEmi ? "Y" : "N", translateDownload(p.download), p.pubDate
-      ].map(csvCell).join(","));
+      ]).map(csvCell).join(","));
 
       const csv = "\uFEFF" + [headers.map(csvCell).join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });

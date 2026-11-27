@@ -189,7 +189,9 @@
     }
     const isKo = document.documentElement.lang === "ko";
     const clLabel = isKo ? `군집 ${hit.pt.cluster + 1}` : `群集 ${hit.pt.cluster + 1}`;
-    tooltip.innerHTML = `<strong>${escapeHtml(rec.name)}</strong><span>${escapeHtml(rec.school)} · ${rec.y} · ${clLabel}</span>`;
+    const titleText = isKo && rec.nameKo ? rec.nameKo : rec.name;
+    const subText = isKo && rec.nameKo ? `<div style="font-size:0.75rem; color:#94a3b8; font-weight:normal; margin-top:2px; line-height:1.2;">${escapeHtml(rec.name)}</div>` : "";
+    tooltip.innerHTML = `<strong>${escapeHtml(titleText)}</strong>${subText}<span>${escapeHtml(rec.school)} · ${rec.y} · ${clLabel}</span>`;
     tooltip.hidden = false;
 
     const left = Math.min(Math.max(10, hit.x + 14), Math.max(10, hit.w - 290));

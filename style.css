@@ -1874,6 +1874,22 @@ header {
   text-decoration: underline;
 }
 
+.p-name-orig {
+  font-size: 0.8rem;
+  color: var(--ink-mute);
+  margin-top: 3px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.modal-title-orig {
+  font-size: 0.95rem;
+  color: var(--ink-mute);
+  margin-top: 6px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
 .p-tag {
   display: inline-block;
   font-size: 11px;
