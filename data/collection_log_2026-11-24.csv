@@ -1,0 +1,2 @@
+collected_at,request_url,http_status,records_received,wait_seconds,note
+2026-11-24T00:00:00+08:00,https://tpr.moe.edu.tw/zh/result/report?startYear=113&endYear=114&keyword=AI,connection_timeout,0,15,Single request; TLS connection timed out after 12 seconds. No source data written.

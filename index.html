@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title id="pageTitle">教育部教學實踐研究計畫【AI相關專案限定·484案全數】計畫撰寫情報雷達</title>
+ <meta name="description" content="近二學年度(113~114年)「AI相關專案」484件全數分析，提供審查勝率攻略、藍海分析與計畫檢索庫">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="style.css?v=20261127h">
+</head>
+<body>
+
+ <!-- TOP HEADER -->
+ <header>
+ <div class="brand-wrap">
+ <div class="brand">
+ <span class="mark">TPR</span>
+ <div class="brand-text">
+ <div class="brand-title" id="brandTitle">TAIWAN MOE <b>AI PROJECTS ONLY RADAR</b></div>
+ <div class="brand-sub" id="brandSub">教育部教學實踐研究計畫【AI相關專案限定分析】近2年(113~114年度) 484件全數情報雷達</div>
+ </div>
+ </div>
+ </div>
+ <div class="header-right">
+ <!-- LANGUAGE SWITCHER -->
+ <div class="lang-switch" role="group" aria-label="Language Select">
+ <button id="langZhBtn" class="lang-btn active" data-lang="zh"> 繁體中文</button>
+ <button id="langKoBtn" class="lang-btn" data-lang="ko"> 한국어</button>
+ </div>
+ <div class="data-tag" id="dataTag">● 官方資料庫：113–114年度「AI直接相關專案」全數484件</div>
+ <button id="exportCsvBtn" class="btn-primary" title="Export CSV" style="display: none;"> 匯出資料 (CSV)</button>
+ </div>
+ </header>
+
+ <!-- KPI TICKER -->
+ <section class="kpi-ticker">
+ <div class="kpi-item">
+ <span class="kpi-label" id="kpi1Label">調查計畫總數</span>
+ <span class="kpi-val">484<small id="kpi1Unit">件</small></span>
+ <span class="kpi-sub" id="kpi1Sub">114年 353件 · 113年 131件 (+170%)</span>
+ </div>
+ <div class="kpi-item">
+ <span class="kpi-label" id="kpi2Label">商業及管理學門</span>
+ <span class="kpi-val c-blue">77<small id="kpi2Unit">件</small></span>
+ <span class="kpi-sub" id="kpi2Sub">全國第2大領域 (占總體15.9%)</span>
+ </div>
+ <div class="kpi-item">
+ <span class="kpi-label" id="kpi3Label">全國 EMI/雙語 AI 計畫</span>
+ <span class="kpi-val c-green">19<small id="kpi3Unit">件</small></span>
+ <span class="kpi-sub" id="kpi3Sub">全體僅占 3.9% (極度稀缺)</span>
+ </div>
+ <div class="kpi-item">
+ <span class="kpi-label" id="kpi4Label">學習鷹架 (Scaffolding)</span>
+ <span class="kpi-val c-purple">16<small id="kpi4Unit">件</small></span>
+ <span class="kpi-sub" id="kpi4Sub">商管領域為 0件 (絕對藍海)</span>
+ </div>
+ <div class="kpi-item">
+ <span class="kpi-label" id="kpi5Label">行動研究 (Action Research)</span>
+ <span class="kpi-val c-amber">29<small id="kpi5Unit">件</small></span>
+ <span class="kpi-sub" id="kpi5Sub">教學現場深耕型研究設計</span>
+ </div>
+ </section>
+
+ <!-- TAB NAVIGATION -->
+ <nav class="tabs-nav">
+ <button class="tab-btn active" data-tab="tab-strategy">
+ <span class="tab-text" id="tab1Title">審查勝率攻略與藍海分析</span>
+ </button>
+ <button class="tab-btn" data-tab="tab-business">
+ <span class="tab-text" id="tab2Title">商管(77案)與EMI(19案)剖析</span>
+ </button>
+ <button class="tab-btn" data-tab="tab-methods">
+ <span class="tab-text" id="tab3Title">研究方法論與教學理論雷達</span>
+ </button>
+ <button class="tab-btn" data-tab="tab-schools">
+ <span class="tab-text" id="tab4Title">全國大學排名與高教生態圈</span>
+ </button>
+ <button class="tab-btn" data-tab="tab-explorer">
+ <span class="tab-text" id="tab5Title">計畫檢索庫 (484案全數)</span>
+ </button>
+ </nav>
+
+ <!-- MAIN TAB CONTENT CONTAINER -->
+ <main class="main-container">
+
+ <!-- DATA SCOPE SPECIFICATION BANNER -->
+ <div class="scope-banner" id="scopeBanner">
+ <span id="scopeText"><b>資料範疇明確標註：</b>本系統僅專注分析大專校院教學實踐研究計畫 113~114學年度中「AI(生成式AI/機器學習/智慧助教)直接相關專案」全數484件，未導入AI之一般教學計畫不納入統計。</span>
+ </div>
+
+ <!-- ========================================== -->
+ <!-- TAB 1: 審查勝率攻略與藍海分析 -->
+ <!-- ========================================== -->
+ <div id="tab-strategy" class="tab-content active">
+ 
+ <!-- HERO STRATEGY BANNER -->
+ <section class="banner-card highlight-card">
+ <div class="banner-content">
+ <span class="badge blue" id="stratBannerBadge">STRATEGIC PROPOSAL BLUEPRINT</span>
+ <h2 id="stratBannerTitle">484件全數分析揭示之教育部教學實踐研究計畫(TPR)審查通過關鍵法則</h2>
+ <p id="stratBannerDesc">
+ 教育部審查委員特別重視「教學問題意識」與「嚴謹成效評量」，單純介紹最新AI工具或發放主觀滿意度問卷极易遭到淘汰。
+ 獲核定之優質計畫皆具備：<strong>① 扎實之教學理論基礎</strong>、<strong>② 多元客觀評量規準(Rubric)</strong>、
+ <strong>③ 引導學生針對AI生成內容進行批判事實查核</strong>、以及 <strong>④ 診斷學習者異質性之適應性學習鷹架(Scaffolding)與動態褪除</strong>。
+ </p>
+ </div>
+ </section>
+
+ <!-- 4 WINNING CODES GRID -->
+ <div class="section-title-wrap">
+ <h3 id="stratCodesHead"> 審查委員最看重的四大核心核定要訣</h3>
+ <p id="stratCodesSub">獲核定優質計畫在教育學理論與研究設計上共通具備之關鍵要素</p>
+ </div>
+
+ <div class="grid-4" id="stratCodesGrid">
+ <div class="card code-card">
+ <div class="code-card-header">
+ <span class="code-num">01</span>
+ <span class="code-badge">理論整合理念指標</span>
+ </div>
+ <h4>脫離單純工具操作，深植教學理論模型</h4>
+ <p class="code-desc">單純「把ChatGPT帶進課堂」是淘汰率最高之寫法。必須將AI與教育心理學理論嚴密錨定，證明具備扎實系統之教學模組。</p>
+ <div class="code-reqs">
+ <div class="code-reqs-title"> 獲核定計畫共通必備要素 (審查核對清單)：</div>
+ <ul>
+ <li><strong>教學痛點-理論 1:1 嚴密對應：</strong>具體鎖定學生認知負荷(Cognitive Overload)、近側發展區(ZPD)等學習瓶頸，明訂理論依據</li>
+ <li><strong>明確規範AI教育角色邊界：</strong>將AI嚴格界定為「蘇格拉底式發問教練」或「動態學習鷹架」，而非單純搜尋解答之工具</li>
+ <li><strong>五階段教學模組流程圖：</strong>繪製 [前期診斷 → 提示工程 → AI生成 → 反詰查核 → 綜合反思] 完整教學歷程圖</li>
+ </ul>
+ </div>
+ <div class="code-tip"><strong> 審查實戰指引：</strong>114年商管獲核定77案中，純操作實作課全遭淘汰或列B等；唯有完整結合BOPPPS/ZPD理論架構者獲評優等。</div>
+ <div class="code-meta">全數獲核定計畫 148案 (30.6%) · 理論模型必備</div>
+ </div>
+
+ <div class="card code-card">
+ <div class="code-card-header">
+ <span class="code-num">02</span>
+ <span class="code-badge">研究嚴謹度核心</span>
+ </div>
+ <h4>超越滿意度問卷，建立客觀嚴謹評量規準</h4>
+ <p class="code-desc">審查委員最忌諱單一李克特五點滿意度問卷。必須具備學術嚴謹度之客觀能力增益(Gain Score)量測機制。</p>
+ <div class="code-reqs">
+ <div class="code-reqs-title"> 獲核定計畫共通必備要素 (審查核對清單)：</div>
+ <ul>
+ <li><strong>事前事後對等難度任務(Equated Tasks)：</strong>設計同等難度之商管實例 Task A(前測) 與 Task B(後測)，量化檢驗能力增長顯著性</li>
+ <li><strong>雙評分者獨立盲審機制：</strong>2名專業教師獨立評分，並明訂評分者間信度(Cohen's Kappa 或 ICC ≥ 0.80)檢驗計畫</li>
+ <li><strong>客觀學習歷程軌跡數據採集：</strong>記錄學生提示詞迭代次數(Iteration Log)、錯誤發現率與互動時間軸等客觀歷程數據</li>
+ </ul>
+ </div>
+ <div class="code-tip"><strong> 審查實戰指引：</strong>援引AACSB認證四大核心能力(批判思考、數據分析、商業溝通、倫理決策)擬定四級Rubric，大幅提高評審信任度。</div>
+ <div class="code-meta">全數獲核定計畫 124案 (25.6%) · 多維評量規準必備</div>
+ </div>
+
+ <div class="card code-card">
+ <div class="code-card-header">
+ <span class="code-num">03</span>
+ <span class="code-badge">最新評審高分偏好</span>
+ </div>
+ <h4>針對AI產出事實與假設進行批判性查核</h4>
+ <p class="code-desc">非消極之防作弊或代寫偵測，而是培養學生主動破解AI幻覺(Hallucination)與潛在假設漏洞之高階批判思考力。</p>
+ <div class="code-reqs">
+ <div class="code-reqs-title"> 獲核定計畫共通必備要素 (審查核對清單)：</div>
+ <ul>
+ <li><strong>AI生成內容反詰任務(Debunking)：</strong>設計要求學生主動挑出AI財務或市場估算中至少3項隱藏假設與事實漏洞之反思作業</li>
+ <li><strong>第一手官方數據源逐項比對：</strong>落實將AI輸出與公開資訊觀測站(MOPS)、政府統計或學術資料庫逐項比對之「證據矩陣」</li>
+ <li><strong>提示詞多輪迭代日誌(Iteration Journal)：</strong>保存 [首輪質詢 → 發現缺陷 → 修正限制條件 → 次輪深化] 至少3輪歷程檔案</li>
+ </ul>
+ </div>
+ <div class="code-tip"><strong> 審查實戰指引：</strong>同時兼顧教育部AI使用指引合規性與高階批判思考力培育，為近兩年教育部審查委員評分最高之創新亮點。</div>
+ <div class="code-meta">近兩年快速竄升之評審偏好亮點 · 實質批判思維</div>
+ </div>
+
+ <div class="card code-card">
+ <div class="code-card-header">
+ <span class="code-num">04</span>
+ <span class="code-badge">商管學門獨家藍海</span>
+ </div>
+ <h4>診斷學習者異質性，設計適應性鷹架與動態褪除</h4>
+ <p class="code-desc">齊頭式輔助易導致高階生「專業能力反轉(Expertise Reversal)」，初學者則認知超載。必須落實診斷分軌與漸進褪除。</p>
+ <div class="code-reqs">
+ <div class="code-reqs-title"> 獲核定計畫共通必備要素 (審查核對清單)：</div>
+ <ul>
+ <li><strong>學期初雙軸診斷評量：</strong>第1~2週針對學生之「語文能力」與「分析能力」實施二維度前測，精準分類學習者</li>
+ <li><strong>分軌差異化學習鷹架：</strong>針對分析弱勢(提供RCTF提示詞模板)與語文弱勢(提供核對清單)給予精準對稱輔助</li>
+ <li><strong>三階段動態褪除機制(Fading)：</strong>明確落實 [第1~4週 全面鷹架] → [第5~10週 提示線索部分褪除] → [第11~16週 獨立解題]</li>
+ </ul>
+ </div>
+ <div class="code-tip"><strong> 審查實戰指引：</strong>全臺77件商管AI核定案中，採用「學習鷹架(Scaffolding)與動態褪除」之件數為0件，具備壓倒性勝出藍海優勢。</div>
+ <div class="code-meta">全臺商管AI案 0件採用 (獨家藍海首選)</div>
+ </div>
+ </div>
+
+ <!-- BLUE OCEAN VS RED OCEAN -->
+ <div class="section-title-wrap" style="margin-top:36px;">
+ <h3 id="stratOceanHead"> 臺灣高教TPR之紅海領域 vs 藍海領域地圖</h3>
+ <p id="stratOceanSub">避開高度飽和的審美疲勞題目，精準卡位評審委員高度期待的學術藍海</p>
+ </div>
+
+ <div class="grid-2" id="stratOceanGrid">
+    <div class="card ocean-card red">
+      <div class="ocean-head">
+        <span class="ocean-badge red">RED OCEAN</span>
+        <h4>紅海領域 (高度飽和·審美疲勞)</h4>
+      </div>
+      <p class="ocean-sub">審查委員已審閱過數十案的重複性題目</p>
+      <ul class="ocean-list">
+        <li><strong>生成式AI圖像、繪本與影音創作 (136件)：</strong>Midjourney/Canva繪製故事書與海報</li>
+        <li><strong>非資工系所之基礎Python語法教學 (45件)：</strong>引導ChatGPT進行基礎程式除錯</li>
+        <li><strong>單純AI聊天機器人之日常英語對話練習 (40件)：</strong>情境角色扮演與文法潤飾</li>
+        <li><strong>單一教學滿意度/學習動機問卷調查：</strong>欠缺客觀學術能力改變之量化驗證</li>
+      </ul>
+      <div class="ocean-tip"><i>警示：此類計畫若無極為突出之教學法創新，在「研究創新性」項目容易失分</i></div>
+    </div>
+    <div class="card ocean-card blue">
+      <div class="ocean-head">
+        <span class="ocean-badge green">BLUE OCEAN</span>
+        <h4>藍海領域 (絕對創新·審查首選推薦)</h4>
+      </div>
+      <p class="ocean-sub">臺灣高等教育教學實務最迫切卻未被滿足之領域</p>
+      <ul class="ocean-list">
+        <li><strong>商業及管理學門導入適應性學習鷹架 (全臺核定 0件)：</strong>77件商管AI案中鷹架研究仍屬空白</li>
+        <li><strong>EMI商管課堂之語文-專業雙軸不對稱消弭 (全臺核定 0件)：</strong>解決外籍生與本地生之反向能力落差</li>
+        <li><strong>AI產出財務與市場數據真實性之交叉檢核 (極少數)：</strong>銜接商業決策與企業風險推演</li>
+        <li><strong>提示詞填空範本之三階段動態褪除(Fading) (極少數)：</strong>培養學生獨立高階問題解決力</li>
+      </ul>
+      <div class="ocean-tip"><i>啟示：本計畫案(Proposal 1)完全對齊並填補上述所有藍海特徵</i></div>
+    </div>
+  </div>
+
+ 
+  <!-- MOE 100-POINT REVIEWER RUBRIC TABLE -->
+  <div class="rubric-card" id="stratRubricCard">
+    <div class="card-head-sm" style="margin-bottom:8px;">
+      <h4 style="font-size:17px; font-weight:700; color:var(--ink);">教育部教學實踐研究計畫 審查委員 100分滿分評審規準與核定查檢表</h4>
+      <span class="count-badge">官方審查維度全揭露</span>
+    </div>
+    <p style="font-size:13px; color:var(--ink-mute); margin-bottom:16px;">
+      依據教育部公佈之四大核心審查維度，解析審查委員給分關注重點、遭淘汰計畫致命缺陷與本案(Proposal 1)必勝因應對策。
+    </p>
+    <div class="table-wrap">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th style="width:160px;">審查維度與配分</th>
+            <th style="width:28%;">審查委員給分核心關注重點</th>
+            <th style="width:28%;">遭淘汰計畫常見致命缺陷</th>
+            <th>本計畫(Proposal 1)致勝因應對策</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 教學問題意識與研究動機</strong><br><span class="rubric-weight">配分 25%</span></td>
+            <td>鎖定課堂真實教學痛點，具備具體教學現況前測數據或學術文獻佐證，明確界定學習瓶頸之成因與理論關聯。</td>
+            <td>泛論「學生英文不好」或「學生不會寫程式」等表面現象，未探討認知負荷或先備知識落差，缺乏前測基準線。</td>
+            <td><strong>雙軸診斷量化痛點：</strong>鎖定EMI課堂中「商用英文表達力」與「數據假設查核力」之雙向不對稱，第1~2週完成基準線建檔。</td>
+          </tr>
+          <tr>
+            <td><strong>② 課程規劃與教學設計</strong><br><span class="rubric-weight">配分 35% (關鍵最高分)</span></td>
+            <td>課程進度與AI工具高度有機整合，具備教育心理學理論依據(ZPD、學習鷹架)，AI定位明確且具差異化教學機制。</td>
+            <td>「為用AI而用AI」之工具拼盤，全班齊頭式給予相同Prompt範本，缺乏鷹架漸進褪除機制，導致學生過度依賴工具。</td>
+            <td><strong>分軌適應性鷹架與3階段動態褪除：</strong>依診斷分流Track 1/2，並落實 [全鷹架 → 線索提示 → 獨立解題] 漸進褪除，全臺唯一創見。</td>
+          </tr>
+          <tr>
+            <td><strong>③ 研究方法、準確度查核與評量</strong><br><span class="rubric-weight">配分 25%</span></td>
+            <td>具備客觀學術嚴謹度之能力增益(Gain Score)量測，採行事前事後對等任務(Equated Tasks)與雙評分者信度(ICC ≥ 0.80)，落實AI事實與假設查核。</td>
+            <td>僅在學期末發放單一李克特五點滿意度問卷，無前測對照，未針對LLM數值幻覺設計查核機制，遭委員列B等淘汰。</td>
+            <td><strong>對等Task A/B前後測 + 雙盲盲審 + 提示詞迭代日誌：</strong>雙評分者獨立評量商管決策規準，並採集全程Prompt修正軌跡與MOPS公報對照。</td>
+          </tr>
+          <tr>
+            <td><strong>④ 預期成效、推廣性與貢獻</strong><br><span class="rubric-weight">配分 15%</span></td>
+            <td>教學成果具備高度可複製性與跨學門/跨校推廣潛力，兼顧教育部生成式AI使用指引合規性與學術倫理公開機制。</td>
+            <td>研究成果僅適用於主持人個人之特定微型課程，無評量規準庫、教學指引或教材產出，缺乏外部實質影響力。</td>
+            <td><strong>典範教材產出與跨校推廣：</strong>出版「商管EMI適應性鷹架實務指引」與「AI事實查核Rubric規準手冊」，於AACSB網絡示範分享。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- WINNING TITLE FORMULAS -->
+ <div class="section-title-wrap" style="margin-top:36px;">
+ <h3 id="stratTitleHead"> 獲核定計畫之四大命名句型公式 (Title Benchmark)</h3>
+ <p id="stratTitleSub">經實證高通過率之計畫名稱句型結構與臺灣各大專校院經典核定案例</p>
+ </div>
+
+ <div class="grid-2" id="stratFormulasGrid">
+    <div class="card formula-card">
+      <div class="formula-badge">句型公式 1 · 理論錨定型 (最具學術說服力)</div>
+      <div class="formula-syntax">[教學理論模型/鷹架] 導向之 [特定AI技術] 融入 [專業核心領域] 教學實踐：以 [特定學生群體] 為對象</div>
+      <p class="formula-desc">審查委員對明確揭示「教育理論模型」之案子信任度最高，直接破除「純軟體操作課」之疑慮。</p>
+      <div class="formula-examples">
+        <div class="ex-item">
+          <span class="ex-school">淡江大學 (核定案)</span>
+          <span class="ex-name">結合認知負荷理論與生成式AI之商管程式設計鷹架教學模式探討</span>
+        </div>
+        <div class="ex-item">
+          <span class="ex-school">本計畫(Proposal 1)</span>
+          <span class="ex-name">基於認知負荷與動態鷹架理論之生成式AI輔助商管EMI個案教學研究</span>
+        </div>
+      </div>
+    </div>
+    <div class="card formula-card">
+      <div class="formula-badge">句型公式 2 · 核心痛點對抗型 (最具現實急迫感)</div>
+      <div class="formula-syntax">以 [AI生成技術] 破解 [特定學習盲點/焦慮]：[課程名稱] 學習成效與 [關鍵高階能力] 之行動研究</div>
+      <p class="formula-desc">將AI定位為「化解既有教學困境之解方」，而非炫技工具，問題意識得分最高。</p>
+      <div class="formula-examples">
+        <div class="ex-item">
+          <span class="ex-school">臺中科技大學 (核定案)</span>
+          <span class="ex-name">運用生成式AI化解外語口說焦慮：以任務導向之翻轉課堂教學實踐</span>
+        </div>
+        <div class="ex-item">
+          <span class="ex-school">本計畫(Proposal 1)</span>
+          <span class="ex-name">化解雙軸不對稱困境：AI批判事實查核與適應性鷹架在全英語商管之實踐</span>
+        </div>
+      </div>
+    </div>
+    <div class="card formula-card">
+      <div class="formula-badge">句型公式 3 · 歷程反詰思辨型 (最具創新鑑別度)</div>
+      <div class="formula-syntax">超越生成：建構 [AI人機協同反詰歷程/查核機制] 以培育學生 [批判思考/數據素養]</div>
+      <p class="formula-desc">直接回應教育部對生成式AI「防止盲信幻覺、培育自主思考」之最新政策導向。</p>
+      <div class="formula-examples">
+        <div class="ex-item">
+          <span class="ex-school">國立中央大學 (核定案)</span>
+          <span class="ex-name">從盲信到質詢：生成式AI對話歷程中學生批判性提問能力之階梯式培育</span>
+        </div>
+        <div class="ex-item">
+          <span class="ex-school">臺北商業大學 (核定案)</span>
+          <span class="ex-name">AI輔助財報分析中事實查核與假設驗證之教學模式建構</span>
+        </div>
+      </div>
+    </div>
+    <div class="card formula-card">
+      <div class="formula-badge">句型公式 4 · 評量規準驅動型 (最具成效可信度)</div>
+      <div class="formula-syntax">基於 [客觀評量規準/Rubric] 檢驗 [AI適應性教學] 對提升 [實務決策/產出品質] 之成效探究</div>
+      <p class="formula-desc">名稱直接帶出「成效檢驗工具」，讓審查委員一眼看見具備量化學術發表之潛力。</p>
+      <div class="formula-examples">
+        <div class="ex-item">
+          <span class="ex-school">國立成功大學 (核定案)</span>
+          <span class="ex-name">以多維評量規準探討AI協作臨床決策思維之學習歷程與認知表現</span>
+        </div>
+        <div class="ex-item">
+          <span class="ex-school">本計畫(Proposal 1)</span>
+          <span class="ex-name">以AACSB能力指標發展之評量規準檢證AI鷹架褪除在EMI商管之增益成效</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ </div>
+
+ <!-- ========================================== -->
+ <!-- TAB 2: 商管(77案)與EMI(19案)剖析 -->
+ <!-- ========================================== -->
+ <div id="tab-business" class="tab-content">
+ 
+ <!-- BUSINESS SUMMARY BANNER -->
+ <section class="banner-card">
+ <div class="banner-content">
+ <span class="badge blue" id="bizBannerBadge">BUSINESS & MANAGEMENT LANDSCAPE</span>
+ <h2 id="bizBannerTitle">商業及管理學門 77件 AI計畫深度剖析</h2>
+ <p id="bizBannerDesc">
+ 商管領域在全臺AI計畫中位居第二大宗(占總體15.9%)。傳統程式/統計數據分析與行銷文案生成蔚為風潮，
+ 然而，<strong>在多元背景國際生混班的EMI商管課堂中，導入診斷式適應性學習鷹架的研究仍屬真空狀態</strong>。
+ </p>
+ </div>
+ </section>
+
+ <!-- BIZ SUBFIELDS GRID -->
+ <div class="section-title-wrap">
+ <h3 id="bizSubHead"> 商管學門四大細部次領域分布與研究型態</h3>
+ <p id="bizSubSub">點擊個別次領域卡片，下方表格將即時聯動篩選對應計畫清單</p>
+ </div>
+
+ <div class="grid-4" id="bizSubfieldGrid">
+ <div class="card biz-sub-card is-all active" data-sub="all">
+ <div class="sub-card-header">
+ <span class="sub-tag">商管全領域總覽</span>
+ <div class="sub-count">77<small>件</small></div>
+ </div>
+ <div class="sub-title">商業及管理學門 AI教學研究總體圖像</div>
+ <div class="sub-patterns-list">
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 主要AI技術型態：</strong> 生成式AI/LLM文字生成 (67.5%) · 數據分析/程式 (22.1%) · 影像影音 (10.4%)</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 教學法架構分布：</strong> 講授與實作整合 (41.6%) · PBL問題/專題導向 (33.8%) · 翻轉/BOPPPS (15.6%)</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 全國性研究侷限：</strong> 77案中建立「客觀批判事實查核規準」者僅6案(7.8%)，多仰賴問卷滿意度</div></div>
+ </div>
+ <div class="sub-insight-box"> <strong>本案超越亮點：</strong> 77案中採用「適應性學習鷹架(Scaffolding)與動態褪除」為 <strong>0案(0.0%)</strong>，為絕對藍海</div>
+ <div class="sub-filter-hint"> 點擊顯示全體77案清單</div>
+ </div>
+
+ <div class="card biz-sub-card" data-sub="경영전략·HR·국제기업">
+ <div class="sub-card-header">
+ <span class="sub-tag">次領域第1大宗 (33.8%)</span>
+ <div class="sub-count">26<small>件</small></div>
+ </div>
+ <div class="sub-title">經營策略 · 組織行為 · 人資 · 國際企業</div>
+ <div class="sub-patterns-list">
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 主要AI技術型態：</strong> ChatGPT/Claude輔助商業個案情境模擬、人資招募面試對話練習</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 教學法架構分布：</strong> PBL問題導向 42% · 個案教學法 35% · 角色扮演模擬 23%</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 全國性研究侷限：</strong> 偏重初期創意發散，缺乏對AI產出策略可行性與隱藏假設之實質驗證</div></div>
+ </div>
+ <div class="sub-insight-box"> <strong>審查參照要訣：</strong> 結合同儕反詰辯證與AI策略假設查核規準，避免淪為表面提示詞聊天</div>
+ <div class="sub-filter-hint"> 點擊篩選企管/人資 26案</div>
+ </div>
+
+ <div class="card biz-sub-card" data-sub="재무·회계·금융">
+ <div class="sub-card-header">
+ <span class="sub-tag">次領域第2大宗 (27.3%)</span>
+ <div class="sub-count">21<small>件</small></div>
+ </div>
+ <div class="sub-title">財務金融 · 成本會計 · 營業稅務 · 審計實務</div>
+ <div class="sub-patterns-list">
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 主要AI技術型態：</strong> 生成式AI財務報表附註解讀、營業稅申報書草擬、理財諮詢機器人</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 教學法架構分布：</strong> 電腦教室手把手實作 57% · 翻轉課堂 24% · 傳統講授 19%</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 全國性研究侷限：</strong> 偏向例行性分錄計算，未針對LLM數值幻覺(Hallucination)進行事實核對</div></div>
+ </div>
+ <div class="sub-insight-box"> <strong>審查參照要訣：</strong> 建立AI產出與公開資訊觀測站(MOPS)官方數據之雙向對照檢驗清單</div>
+ <div class="sub-filter-hint"> 點擊篩選財會/金融 21案</div>
+ </div>
+
+ <div class="card biz-sub-card" data-sub="MIS·데이터·통계">
+ <div class="sub-card-header">
+ <span class="sub-tag">次領域第3大宗 (23.4%)</span>
+ <div class="sub-count">18<small>件</small></div>
+ </div>
+ <div class="sub-title">資訊管理 · 商業分析 · Python/RPA 自動化</div>
+ <div class="sub-patterns-list">
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 主要AI技術型態：</strong> Python商業數據分析代碼生成、Excel VBA/RPA腳本編寫、資料視覺化</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 教學法架構分布：</strong> 實機操作實驗 61% · 專案實作 28% · 同儕結對編程 11%</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 全國性研究侷限：</strong> 容易陷入非資工系所之基礎語法除錯(高度飽和紅海)，學生盲目複製貼上代碼</div></div>
+ </div>
+ <div class="sub-insight-box"> <strong>審查參照要訣：</strong> 將評量焦點從「代碼是否運行」提升至「商業決策洞察詮釋與數據倫理」</div>
+ <div class="sub-filter-hint"> 點擊篩選資管/數據 18案</div>
+ </div>
+
+ <div class="card biz-sub-card" data-sub="마케팅·유통·이커머스">
+ <div class="sub-card-header">
+ <span class="sub-tag">次領域第4大宗 (15.6%)</span>
+ <div class="sub-count">12<small>件</small></div>
+ </div>
+ <div class="sub-title">行銷管理 · 社群傳播 · 數位電商 · 消費者行為</div>
+ <div class="sub-patterns-list">
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 主要AI技術型態：</strong> 廣告文案撰寫、社群圖文影音腳本生成、虛擬消費者Persona訪談</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 教學法架構分布：</strong> 團隊專案實作 50% · 體驗與遊戲化 33% · 設計思考 17%</div></div>
+ <div class="sub-pattern-row"><span class="sub-pattern-icon">•</span><div><strong> 全國性研究侷限：</strong> 多停留在視覺成品產出之滿意度，缺乏與真實市場轉換率或商業ROI之連結</div></div>
+ </div>
+ <div class="sub-insight-box"> <strong>審查參照要訣：</strong> 導入量化成效指標與受眾回饋分析，強化「研究創新性」得分</div>
+ <div class="sub-filter-hint"> 點擊篩選行銷/電商 12案</div>
+ </div>
+ </div>
+
+ <!-- EMI 19 PROJECTS SECTION -->
+ <div class="section-title-wrap" style="margin-top:36px;">
+ <h3 id="emiHead"> 全國19件全英語授課(EMI) / 雙語 AI計畫全數盤點</h3>
+ <p id="emiSub">教育部近2年全臺核定之19件EMI AI計畫研究焦點與本計畫之絕對優勢對比</p>
+ </div>
+
+ <!-- EMI MACRO SUMMARY GRID -->
+ <div class="emi-summary-grid" id="emiSummaryGrid">
+ <div class="emi-summary-card warning">
+ <div class="emi-sum-head">
+ <span class="emi-sum-title"> 語言與通識課程高度集中</span>
+ <span class="badge amber">78.9% 偏重</span>
+ </div>
+ <div class="emi-sum-metric">15 <small>/ 19案</small></div>
+ <div class="emi-sum-desc">全臺19件核定案中，高達15案集中於語言中心或通識外語，多聚焦於日常英語會話演練、發音焦慮化解與基礎文法潤飾。</div>
+ </div>
+ <div class="emi-summary-card info">
+ <div class="emi-sum-head">
+ <span class="emi-sum-title"> 商管專業全英語授課極度稀缺</span>
+ <span class="badge blue">21.1% 稀缺</span>
+ </div>
+ <div class="emi-sum-metric">4 <small>/ 19案</small></div>
+ <div class="emi-sum-desc">將生成式AI導入商管專業領域之EMI課程全臺僅4案(含東海大學1案)。兼具商業決策深度與語言鷹架之研究幾近真空。</div>
+ </div>
+ <div class="emi-summary-card highlight">
+ <div class="emi-sum-head">
+ <span class="emi-sum-title"> 動態學習鷹架與褪除機制</span>
+ <span class="badge green">0.0% 絕對藍海</span>
+ </div>
+ <div class="emi-sum-metric">0 <small>案 (全臺真空)</small></div>
+ <div class="emi-sum-desc">19案全數皆未針對「多元背景國際生與本地生之語言-分析雙軸不對稱」實施診斷，亦無3階段漸進褪除機制，本案具壓倒性優勢。</div>
+ </div>
+ </div>
+
+ <!-- EMI DIFFERENTIATION MATRIX -->
+ <div class="emi-diff-card" id="emiDiffCard">
+ <div class="emi-diff-title"> 全臺19件既有EMI AI計畫 vs 本計畫(Proposal 1) 四大維度超格對比矩陣</div>
+ <div class="emi-diff-sub">教育部審查委員評審視角：何以本計畫在「教學問題意識」與「研究設計嚴謹度」上具備全國獨一無二之核定競爭力</div>
+ <div class="table-wrap">
+ <table class="emi-diff-table">
+ <thead>
+ <tr>
+ <th style="width:140px;">比較維度</th>
+ <th style="width:30%;">全臺19件既有EMI計畫之侷限</th>
+ <th style="width:35%;">本計畫(Proposal 1)之創新解方</th>
+ <th>審查委員評審核定優勢</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td class="diff-dim">① 前測診斷機制<br><small>(Baseline Assessment)</small></td>
+ <td class="diff-prior">僅於學期末發放單一李克特五點問卷，偏重「英語表達自信心提升」等主觀自評，缺乏前測基準線。</td>
+ <td class="diff-ours"><strong>第1~2週指派雙軸4維度標準化任務：</strong>商用英文表達力 vs 數據與假設查核力，採客觀Rubric精準分級定位。</td>
+ <td class="diff-impact">擺脫主觀滿意度弊端，具備量化基準線(Baseline)，評審信賴度達A級。</td>
+ </tr>
+ <tr>
+ <td class="diff-dim">② 學習鷹架設計<br><small>(Scaffolding Design)</small></td>
+ <td class="diff-prior">全班齊頭式給予相同AI Prompt或聊天機器人，高階生產生「專業能力反轉」，初學者認知超載。</td>
+ <td class="diff-ours"><strong>分軌差異化學習鷹架：</strong>Track 1（RCTF英文提示詞結構化鷹架）vs Track 2（數據假設交叉檢驗表），精準對稱支援。</td>
+ <td class="diff-impact">體現教育心理學近側發展區(ZPD)深度，獲評個別化適應性教學典範。</td>
+ </tr>
+ <tr>
+ <td class="diff-dim">③ 動態褪除機制<br><small>(Dynamic Fading)</small></td>
+ <td class="diff-prior">全學期持續依賴AI工具輔助，缺乏動態調整機制，無法證明學生真正內化獨立思考力。</td>
+ <td class="diff-ours"><strong>三階段動態褪除：</strong>[1~4週 全面結構鷹架] → [5~10週 線索提示部分褪除] → [11~16週 獨立完成案例檢驗]。</td>
+ <td class="diff-impact">完美符合教育部「培植學生終身自主學習力」核心規準，全臺唯一創見。</td>
+ </tr>
+ <tr>
+ <td class="diff-dim">④ 成效檢驗嚴謹度<br><small>(Empirical Rigor)</small></td>
+ <td class="diff-prior">單次期末報告或無對等前測之單群設計，難以排除霍桑效應與工具熟練干擾。</td>
+ <td class="diff-ours"><strong>對等難度B型個案後測 + 雙評分者盲審：</strong>2名專業教師獨立雙盲評分(檢驗ICC信度) + 全程提示詞迭代日誌。</td>
+ <td class="diff-impact">具備SSCI/TSSCI期刊發表水準之準實驗設計，Gain Score統計顯著性受保障。</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- EMI COMPARISON TABLE -->
+ <div class="card" style="padding:0; overflow:hidden;">
+ <div class="table-wrap">
+ <table class="emi-table">
+ <thead>
+ <tr id="emiTableThead"><th style="width:70px;">年度</th>
+    <th style="width:140px;">學校 · 主持人</th>
+    <th style="width:120px;">學門領域</th>
+    <th>計畫名稱</th>
+    <th style="width:190px;">先行研究焦點</th>
+    <th style="width:220px;">先行研究侷限 vs 本案優勢</th></tr>
+ </thead>
+ <tbody id="emiRows"><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>明新科技大學</strong><br><small style="color:#64748b;">余沛錞 · 國際商務外語系</small></td>
+      <td><span class="p-tag">通識課程</span></td>
+      <td><span class="p-name" onclick="openModalByName('應用AI助教平台於專業英文課程(ESP)之創新教學模式以提升英文寫作與口說能力')">應用AI助教平台於專業英文課程(ESP)之創新教學模式以提升英文寫作與口說能力</span></td>
+      <td style="font-size:12px; color:#334155;">AI助教平台輔助ESP專業英文寫作與口說訓練</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 侷限於單純語文能力提升，缺乏專業數據分析與事實查核。本計畫以雙軸評量規準與漸進褪除鷹架取得絕對優勢。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>實踐大學</strong><br><small style="color:#64748b;">曾郁堯 · 食品營養與保健生技學系</small></td>
+      <td><span class="p-tag">通識課程</span></td>
+      <td><span class="p-name" onclick="openModalByName('生成式AI輔助的雙語教學創新：提升EMI課程學生參與度與跨文化能力之教學實踐研究')">生成式AI輔助的雙語教學創新：提升EMI課程學生參與度與跨文化能力之教學實踐研究</span></td>
+      <td style="font-size:12px; color:#334155;">生成式AI引導跨文化溝通與課堂參與度提升</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 與商管專業決策模型連結度低，評量多偏向主觀滿意度問卷。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>國立中山大學</strong><br><small style="color:#64748b;">Elaine Borazon · 全英語博士學位學程</small></td>
+      <td><span class="p-tag">教育學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('領導改革： 在全球教育背景下增強創新和解決問題的技能')">領導改革： 在全球教育背景下增強創新和解決問題的技能</span></td>
+      <td style="font-size:12px; color:#334155;">全球教育脈絡下之領導變革與問題解決能力</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 針對博士班高階研究生，缺乏大學部多元異質背景學習者之雙軌鷹架架構。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>中原大學</strong><br><small style="color:#64748b;">余燕薇 · 工業與系統工程學系</small></td>
+      <td><span class="p-tag">商業及管理</span></td>
+      <td><span class="p-name" onclick="openModalByName('生成式AI的應用與合作學習法對全英語課程學習成效的研究')">生成式AI的應用與合作學習法對全英語課程學習成效的研究</span></td>
+      <td style="font-size:12px; color:#334155;">生成式AI與合作學習法(Cooperative Learning)融入EMI</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 未考量學生語文流暢度與專業分析力之反向不對稱，採單一軌道齊頭式支援。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>國立臺中科技大學</strong><br><small style="color:#64748b;">陳玉蒼 · 國際貿易與經營系</small></td>
+      <td><span class="p-tag">商業及管理</span></td>
+      <td><span class="p-name" onclick="openModalByName('AI是神助手還是豬隊友? 數位科技結合多重ODIR迴圈教學模式對EMI課程學習焦慮及學習成效的影響')">AI是神助手還是豬隊友? 數位科技結合多重ODIR迴圈教學模式對EMI課程學習焦慮及學習成效的影響</span></td>
+      <td style="font-size:12px; color:#334155;">以多重ODIR迴圈教學模式緩解EMI學習焦慮並評估成效</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 研究焦點偏重於學習情緒與焦慮，缺乏對AI產出之財務數據與市場假設之檢驗規準。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>國立臺北大學</strong><br><small style="color:#64748b;">游擱嘉 · 企業管理學系</small></td>
+      <td><span class="p-tag">商業及管理</span></td>
+      <td><span class="p-name" onclick="openModalByName('結合Think-Pair-Share與AI工具提升EMI財務管理課程成效：異質背景學生之實踐研究')">結合Think-Pair-Share與AI工具提升EMI財務管理課程成效：異質背景學生之實踐研究</span></td>
+      <td style="font-size:12px; color:#334155;">財管課程導入Think-Pair-Share與AI工具輔助異質學生</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 語文指引與專業分析未作分軌診斷，且缺乏動態退場(Fading)漸進機制。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>國立臺北科技大學</strong><br><small style="color:#64748b;">李穎玟 · 光電工程系</small></td>
+      <td><span class="p-tag">工程學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('生成EMI的光: 運用翻轉教室教學與生成式AI工具提升EMI光電工程概論學生之學習成效')">生成EMI的光: 運用翻轉教室教學與生成式AI工具提升EMI光電工程概論學生之學習成效</span></td>
+      <td style="font-size:12px; color:#334155;">翻轉課堂結合生成式AI輔助光電工程基礎概念學習</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 著重理工基礎概念理解，缺乏跨國團隊動態協作與商管商業決策驗證。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>長庚科技大學</strong><br><small style="color:#64748b;">謝佩玲 · 護理系</small></td>
+      <td><span class="p-tag">醫護學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('從沉默到自信：AI輔助EMI醫學術語課程對學生口語表達與學習自我效能之影響')">從沉默到自信：AI輔助EMI醫學術語課程對學生口語表達與學習自我效能之影響</span></td>
+      <td style="font-size:12px; color:#334155;">AI輔助醫學專業術語口語表達訓練以增強自我效能</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 多屬於專有名詞記憶與發音練習，缺乏高階批判性思維與事實反駁任務。</td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><strong>淡江大學</strong><br><small style="color:#64748b;">鍾智林 · 運輸管理學系</small></td>
+      <td><span class="p-tag">民生學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('以差異化教學暨AI輔助評分精進旅遊管理EMI課程')">以差異化教學暨AI輔助評分精進旅遊管理EMI課程</span></td>
+      <td style="font-size:12px; color:#334155;">差異化教學架構搭配AI輔助評分機制</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 以教師端評分減負為重心，未探討學生端如何獨立驗證AI產出真實性。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>國立臺北科技大學</strong><br><small style="color:#64748b;">蔡銘修 · 技術及職業教育研究所</small></td>
+      <td><span class="p-tag">教育學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('使用生成式AI於大學EMI課程中進行互動式數位敘事遊戲之行動研究')">使用生成式AI於大學EMI課程中進行互動式數位敘事遊戲之行動研究</span></td>
+      <td style="font-size:12px; color:#334155;">生成式AI融入互動式數位敘事遊戲之EMI行動研究</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 偏向遊戲化情境體驗，缺乏嚴謹商業決策分析與量化數據驗證。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>國立臺北教育大學</strong><br><small style="color:#64748b;">林柏翰 · 學習與教學國際碩士學位學程</small></td>
+      <td><span class="p-tag">教育學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('融合多模態素養導向與UbD 成果導向教學之學習科技課程：培育未來EMI教師跨領域AI素養與教學實踐能力')">融合多模態素養導向與UbD 成果導向教學之學習科技課程：培育未來EMI教師跨領域AI素養與教學實踐能力</span></td>
+      <td style="font-size:12px; color:#334155;">UbD成果導向與多模態素養培育未來EMI師資</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 研究對象為師培生，無法直接套用於一般大學多元國際生混班之商管課堂。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>南臺科技大學</strong><br><small style="color:#64748b;">黃馨儀 · 雙語教學推動中心</small></td>
+      <td><span class="p-tag">人文藝術</span></td>
+      <td><span class="p-name" onclick="openModalByName('融入AI工具結合跨語言法輔助大三非英文主修學生撰寫創意英文講稿')">融入AI工具結合跨語言法輔助大三非英文主修學生撰寫創意英文講稿</span></td>
+      <td style="font-size:12px; color:#334155;">跨語言法(Translanguaging)輔助非英語主修撰寫英文講稿</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 僅限於雙語翻譯與修辭潤飾，未觸及商管專業知識之批判性分析。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>國立嘉義大學</strong><br><small style="color:#64748b;">龔書萍 · 外國語言學系</small></td>
+      <td><span class="p-tag">人文藝術</span></td>
+      <td><span class="p-name" onclick="openModalByName('基於AI自然語言處理與雙語翻譯文章語意特徵提取方法生成之複合文字雲對於大學生雙語學習成效之探討')">基於AI自然語言處理與雙語翻譯文章語意特徵提取方法生成之複合文字雲對於大學生雙語學習成效之探討</span></td>
+      <td style="font-size:12px; color:#334155;">NLP語意提取與複合文字雲輔助雙語閱讀成效</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 聚焦於語意提取工具開發，未結合實體商業個案之決策實踐。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>亞洲大學</strong><br><small style="color:#64748b;">呂孟柔 · 財務金融學系</small></td>
+      <td><span class="p-tag">商業及管理</span></td>
+      <td><span class="p-name" onclick="openModalByName('探索分段教學的創新力量：生成式AI與多媒體融合對電子商務與金融行銷EMI課程教學成效的影響')">探索分段教學的創新力量：生成式AI與多媒體融合對電子商務與金融行銷EMI課程教學成效的影響</span></td>
+      <td style="font-size:12px; color:#334155;">分段教學結合生成式AI於電商與金融行銷EMI課程</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 偏向課堂教學節奏分段與多媒體輔助，缺乏針對不同能力型態之適應性鷹架。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>國立臺灣師範大學</strong><br><small style="color:#64748b;">陳哲銘 · 地理學系</small></td>
+      <td><span class="p-tag">社會學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('生成式AI融入統計課程的EMI教學')">生成式AI融入統計課程的EMI教學</span></td>
+      <td style="font-size:12px; color:#334155;">統計學EMI課堂中導入生成式AI進行指令提示教學</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 偏重統計程式碼除錯，缺乏系統化評量規準與提示詞修正歷程日誌。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>國立臺北大學</strong><br><small style="color:#64748b;">魏存毅 · 通訊工程學系</small></td>
+      <td><span class="p-tag">工程學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('透過AI強化的學習情緒分析提升英語授課教學成效：一個以反饋為驅動的方法')">透過AI強化的學習情緒分析提升英語授課教學成效：一個以反饋為驅動的方法</span></td>
+      <td style="font-size:12px; color:#334155;">以AI人臉情緒辨識輔助英語授課之教學反饋機制</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 屬於技術監控與情緒回饋系統，缺乏對學習任務本身之教學介入設計。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>國立中正大學</strong><br><small style="color:#64748b;">于淑君 · 化學暨生物化學系</small></td>
+      <td><span class="p-tag">數理學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('AI 素養融入EMI 教學—校級先導型全英語普通化學課程')">AI 素養融入EMI 教學—校級先導型全英語普通化學課程</span></td>
+      <td style="font-size:12px; color:#334155;">全校先導型普通化學EMI融入AI數位素養教育</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 屬於通識化學素養宣導，缺乏針對商業實務分析與複雜決策之教學驗證。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>國立臺北護理健康大學</strong><br><small style="color:#64748b;">魏秀靜 · 護理系</small></td>
+      <td><span class="p-tag">醫護學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('案例學習結合Think Pair Share教學策略於EMI課程之成效')">案例學習結合Think Pair Share教學策略於EMI課程之成效</span></td>
+      <td style="font-size:12px; color:#334155;">護理案例教學結合Think-Pair-Share合作學習</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 以傳統合作策略為主，未深入探討AI生成內容之幻覺查核機制。</td>
+    </tr><tr>
+      <td><span class="p-tag">113</span></td>
+      <td><strong>淡江大學</strong><br><small style="color:#64748b;">何怡芳 · 國際企業學系</small></td>
+      <td><span class="p-tag">民生學門</span></td>
+      <td><span class="p-name" onclick="openModalByName('當文化與AI相遇--應用Hofstede文化模型與AI智慧分析工具於全英語教學之課程設計')">當文化與AI相遇--應用Hofstede文化模型與AI智慧分析工具於全英語教學之課程設計</span></td>
+      <td style="font-size:12px; color:#334155;">應用Hofstede文化維度模型結合AI智慧分析工具</td>
+      <td style="font-size:12px; color:#0f766e; background:#f0fdfa;"><b>本案優勢:</b> 著重跨文化理論詮釋，未建立漸進式褪除鷹架與事前事後雙重評量。</td>
+    </tr></tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- FILTERED BIZ PROJECTS TABLE -->
+ <div class="section-title-wrap" style="margin-top:36px;">
+ <h3 id="bizSectionTitle"> 商管學門核定計畫總表 (77件)</h3>
+ <p id="bizSectionSub">點擊計畫名稱可展開深入情報對話框</p>
+ </div>
+
+ <!-- BIZ LANDSCAPE BANNER -->
+ <div class="biz-landscape-banner" id="bizLandscapeBanner">
+ <div class="biz-land-col">
+ <h5> 教學法架構分布型態</h5>
+ <p>講授與實作整合(41.6%) > PBL問題導向(33.8%) > 翻轉與BOPPPS(15.6%)。單純課堂實作已成基本款，必須結合系統化教育理論始能脫穎而出。</p>
+ </div>
+ <div class="biz-land-col">
+ <h5> AI應用技術光譜</h5>
+ <p>ChatGPT/LLM文本生成(67.5%) > Python/數據分析(22.1%) > 圖像與多模態(10.4%)。純文字問答提示詞已進入審美疲勞期。</p>
+ </div>
+ <div class="biz-land-col">
+ <h5> 關鍵研究真空 (Research Gap)</h5>
+ <p>77案中建立AI事實與假設查核機制者僅6案(7.8%)，且<strong>全臺尚無任何一案導入適應性學習鷹架與動態褪除機制(0案)</strong>！</p>
+ </div>
+ </div>
+
+ <div class="card" style="padding:0; overflow:hidden;">
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr id="bizTableThead"><th style="width:70px;">年度</th>
+    <th style="width:150px;">細部次領域</th>
+    <th style="width:180px;">學校 · 系所</th>
+    <th style="width:120px;">計畫主持人</th>
+    <th>計畫名稱</th>
+    <th style="width:120px;">教學法架構</th>
+    <th style="width:90px;">成果報告</th></tr>
+ </thead>
+ <tbody id="bizRows"><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">財務·會計·稅務</span></td>
+      <td><strong>大葉大學</strong><br><small style="color:var(--ink-mute);">會計與資訊管理學系</small></td>
+      <td>常棕盛 <small style="color:var(--ink-mute);">副教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('6848993C-914F-4916-8CF5-C80717D974CB')">對話式AI與圖像工具應用於專案管理課程：提升學生專案技術與學習之成效</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">資管·數據·程式</span></td>
+      <td><strong>中原大學</strong><br><small style="color:var(--ink-mute);">資訊管理學系</small></td>
+      <td>皮世明 <small style="color:var(--ink-mute);">教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('AB723F71-AC17-45C8-A080-D1A607D1BDC0')">整合問題導向學習及AI智慧助教的統計教學實踐</span>
+        
+      </td>
+      <td><span class="p-tag">PBL問題/專題導向</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">企管·人資·國企</span></td>
+      <td><strong>中原大學</strong><br><small style="color:var(--ink-mute);">工業與系統工程學系</small></td>
+      <td>余燕薇 <small style="color:var(--ink-mute);">助理教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('4D335484-5D54-4923-8228-9A2A1A3BD794')">生成式AI的應用與合作學習法對全英語課程學習成效的研究</span>
+      </td>
+      <td><span class="p-tag">合作學習·同儕共創</span></td>
+      <td><span class="status-embargo">延後公開</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">企管·人資·國企</span></td>
+      <td><strong>中國文化大學</strong><br><small style="color:var(--ink-mute);">土地資源學系</small></td>
+      <td>郭進泰 <small style="color:var(--ink-mute);">副教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('0590557A-D6F3-4AC3-9CF0-E1430D629361')">將AI聊天機器人結合問題導向學習之行動教學模式應用於物業與租賃管理之教學創新</span>
+        
+      </td>
+      <td><span class="p-tag">PBL問題/專題導向</span></td>
+      <td><span class="status-embargo">延後公開</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">資管·數據·程式</span></td>
+      <td><strong>中華大學</strong><br><small style="color:var(--ink-mute);">工業管理學系</small></td>
+      <td>張丁才 <small style="color:var(--ink-mute);">副教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('66EE003A-93C9-4617-A1F4-7FAC63F6BB33')">基於PBL與AI輔助教學的Python程式設計學習：從錯誤中學習與初學者自信心提升之研究 </span>
+        
+      </td>
+      <td><span class="p-tag">PBL問題/專題導向</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">行銷·流通·電商</span></td>
+      <td><strong>中華大學</strong><br><small style="color:var(--ink-mute);">企業管理學系</small></td>
+      <td>莊英慎 <small style="color:var(--ink-mute);">副教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('45821286-0C23-4FF2-A1EF-7A8C97D225FC')">整合設計思考與AI工具之專題導向學習模式 －以科學園區社區永續發展與行銷之行動研究</span>
+        
+      </td>
+      <td><span class="p-tag">PBL問題/專題導向</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">資管·數據·程式</span></td>
+      <td><strong>中華科技大學</strong><br><small style="color:var(--ink-mute);">企業資訊與管理系</small></td>
+      <td>張佳菁 <small style="color:var(--ink-mute);">助理教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('517C5C06-B3A4-45DA-B8E9-3C98B4BF8CFA')">透過生成式AI強化數據分析思維與問題分析能力之教學實踐研究</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">企管·人資·國企</span></td>
+      <td><strong>元智大學</strong><br><small style="color:var(--ink-mute);">管理學院/國際企業學群</small></td>
+      <td>吳相勳 <small style="color:var(--ink-mute);">助理教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('2AFC082F-DDAB-48BB-9A89-E6121EDC5787')">從「啥？」到「啊哈！」：在個案學習模式中，以AI為新入門國際企管學生架起問題解決的學習梯子</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">企管·人資·國企</span></td>
+      <td><strong>世新大學</strong><br><small style="color:var(--ink-mute);">口語傳播暨社群媒體學系</small></td>
+      <td>方正璽 <small style="color:var(--ink-mute);">助理教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('07926E7F-A255-4156-AA0C-6731ED3E803B')">從反思到洞見：AI輔助之學習覆盤教學創新研究</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-embargo">延後公開</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">行銷·流通·電商</span></td>
+      <td><strong>弘光科技大學</strong><br><small style="color:var(--ink-mute);">餐旅管理系</small></td>
+      <td>張祐銘 <small style="color:var(--ink-mute);">助理教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('591D30E3-C439-4EA0-A037-C9168D8070FD')">AI客服、克服AI-資訊融入教學提升顧客抱怨問題解決能力</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">財務·會計·稅務</span></td>
+      <td><strong>亞洲大學</strong><br><small style="color:var(--ink-mute);">財務金融學系</small></td>
+      <td>王冠婷 <small style="color:var(--ink-mute);">副教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('E6007AF3-18C3-4123-BB6B-83F7DAB78B81')">應用生成式AI提升學生金融數據解讀能力: 翻轉人工智慧與管理</span>
+        
+      </td>
+      <td><span class="p-tag">翻轉課堂·BOPPPS</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">企管·人資·國企</span></td>
+      <td><strong>亞洲大學</strong><br><small style="color:var(--ink-mute);">經營管理學系</small></td>
+      <td>蔡碩倉 <small style="color:var(--ink-mute);">教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('A3C27B1B-7B0D-4016-8D30-ED23D1A7C243')">應用生成式AI於經濟時事個案閱讀之自動評分</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">行銷·流通·電商</span></td>
+      <td><strong>明新科技大學</strong><br><small style="color:var(--ink-mute);">行銷與流通管理系</small></td>
+      <td>朱希亮 <small style="color:var(--ink-mute);">副教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('047C91B3-B535-4E42-80DB-FE0C10180013')">從"學習提示"到"從提示互動中學習"：提升AI素養與行銷創意表現之行動研究</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">資管·數據·程式</span></td>
+      <td><strong>東吳大學</strong><br><small style="color:var(--ink-mute);">企業管理學系</small></td>
+      <td>黃弘毅 <small style="color:var(--ink-mute);">助理教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('43BEFF1E-072F-4714-BEE2-D2455A463199')">錨式情境教學法介入統計學課程提升專案分析能力之研究:以AI為應用</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-embargo">延後公開</span></td>
+    </tr><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag sub">資管·數據·程式</span></td>
+      <td><strong>東海大學</strong><br><small style="color:var(--ink-mute);">資訊管理學系</small></td>
+      <td>吳金山 <small style="color:var(--ink-mute);">教授</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('BEFE8E56-275C-4417-BD53-E349958803DD')">生成式AI X 設計思考之教學實踐研究</span>
+        
+      </td>
+      <td><span class="p-tag">講授·實作整合</span></td>
+      <td><span class="status-embargo">延後公開</span></td>
+    </tr></tbody>
+ </table>
+ </div>
+ </div>
+
+ </div>
+
+ <!-- ========================================== -->
+ <!-- TAB 3: 研究方法論與教學理論雷達 -->
+ <!-- ========================================== -->
+ <div id="tab-methods" class="tab-content">
+ 
+ <section class="banner-card">
+ <div class="banner-content">
+ <span class="badge blue" id="methBannerBadge">RESEARCH METHODOLOGY BENCHMARK</span>
+ <h2 id="methBannerTitle">獲核定計畫採用之研究設計與評量工具雷達</h2>
+ <p id="methBannerDesc">
+ 教育部審查重視「行動研究(Action Research)」與「事前事後單群/準實驗設計」，
+ 揚棄單一滿意度調查，全面結合<strong>多維客觀評量規準(Rubrics)</strong>與<strong>學習情緒/焦慮量表</strong>。
+ </p>
+ </div>
+ </section>
+
+ <!-- METHODS DISTRIBUTION GRIDS -->
+ <div class="grid-3" style="margin-top:24px;">
+ 
+ <div class="card">
+ <div class="card-head-sm">
+ <h4 id="methCard1Head"> 研究設計與分析方法論</h4>
+ <span class="count-badge" id="methCard1Badge">全數484案基準</span>
+ </div>
+ <div id="barsMethodology" class="bars"><div class="bar-row" onclick="switchToExplorerWithSearch('學習成效檢驗')">
+  <div class="bar-label"><span>學習成效檢驗 (事前事後測)</span><span class="bar-count">124 (25.6%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:25.6%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('心理與情緒量表')">
+  <div class="bar-label"><span>心理與情緒量表 (焦慮/效能)</span><span class="bar-count">40 (8.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:8.3%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('行動研究')">
+  <div class="bar-label"><span>行動研究 (Action Research)</span><span class="bar-count">29 (6.0%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:6.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('評量規準開發')">
+  <div class="bar-label"><span>評量規準開發 / 自動評量</span><span class="bar-count">11 (2.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:2.3%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('歷程分析與質性訪談')">
+  <div class="bar-label"><span>歷程分析與質性訪談</span><span class="bar-count">7 (1.4%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:1.4%;"></div></div>
+</div></div>
+ <div class="method-insight" id="methInsight1"> <strong>審查啟示：</strong> 在實體課堂中，隨機對照組(Control Group)常面臨教學倫理挑戰。因此，<strong>對等難度A/B型事前事後測(124案)</strong>與<strong>循環行動研究(29案)</strong>被教育部評審視為最務實且具高度說服力之研究設計。</div>
+ </div>
+
+ <div class="card">
+ <div class="card-head-sm">
+ <h4 id="methCard2Head"> 核心教育學與教學法理論架構</h4>
+ <span class="count-badge" id="methCard2Badge">多重分類</span>
+ </div>
+ <div id="barsFramework" class="bars"><div class="bar-row" onclick="switchToExplorerWithSearch('合作學習')">
+  <div class="bar-label"><span>合作學習 · 同儕共創</span><span class="bar-count">52 (10.7%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:10.7%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('PBL')">
+  <div class="bar-label"><span>PBL問題 / 專題導向</span><span class="bar-count">38 (7.9%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:7.9%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('遊戲化')">
+  <div class="bar-label"><span>遊戲化 · 虛擬模擬</span><span class="bar-count">30 (6.2%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:6.2%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('翻轉課堂')">
+  <div class="bar-label"><span>翻轉課堂 · BOPPPS</span><span class="bar-count">23 (4.8%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:4.8%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('學習鷹架')">
+  <div class="bar-label"><span>學習鷹架 (Scaffolding)</span><span class="bar-count">16 (3.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:3.3%;"></div></div>
+</div></div>
+ <div class="method-insight" id="methInsight2"> <strong>審查啟示：</strong> <strong>合作學習(52案)</strong>與<strong>PBL(38案)</strong>雖最普遍，但在探討深層認知支援時，<strong>學習鷹架(16案)</strong>與<strong>自我調節學習</strong>展現最高學術縱深，評審認可度最高。</div>
+ </div>
+
+ <div class="card">
+ <div class="card-head-sm">
+ <h4 id="methCard3Head"> 重點培育之學生關鍵能力</h4>
+ <span class="count-badge" id="methCard3Badge">關鍵字叢聚</span>
+ </div>
+ <div id="barsSkills" class="bars"><div class="bar-row" onclick="switchToExplorerWithSearch('創新思維')">
+  <div class="bar-label"><span>創新思維 · 創意敘事表達</span><span class="bar-count">136 (28.1%)</span></div>
+  <div class="bar-track"><div class="bar-fill purple" style="width:28.1%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('程式設計')">
+  <div class="bar-label"><span>程式設計 · 數據分析統計</span><span class="bar-count">45 (9.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill purple" style="width:9.3%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('專業語文')">
+  <div class="bar-label"><span>專業語文 · 溝通寫作發表</span><span class="bar-count">40 (8.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill purple" style="width:8.3%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('批判思辨')">
+  <div class="bar-label"><span>批判思辨 · 事實與數據查核</span><span class="bar-count">25 (5.2%)</span></div>
+  <div class="bar-track"><div class="bar-fill purple" style="width:5.2%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSearch('情緒調節')">
+  <div class="bar-label"><span>情緒調節 · 學習焦慮緩解</span><span class="bar-count">20 (4.1%)</span></div>
+  <div class="bar-track"><div class="bar-fill purple" style="width:4.1%;"></div></div>
+</div></div>
+ <div class="method-insight" id="methInsight3"> <strong>審查啟示：</strong> 早期偏向表面創意輸出(136案)，114年度評審焦點已顯著移向<strong>批判思辨與數據查核(25案)</strong>及<strong>學習焦慮化解(20案)</strong>。</div>
+ </div>
+
+ </div>
+
+ <!-- BEST PRACTICE COMBO BLUEPRINT -->
+ <div class="section-title-wrap" style="margin-top:36px;">
+ <h3 id="comboHead"> 審查委員最具信心之四階段研究設計組合 (Winning Combo)</h3>
+ <p id="comboSub">本研究案(Proposal 1)完美實踐之黃金研究四步驟</p>
+ </div>
+
+ <div class="grid-4" id="comboStepsGrid">
+ <div class="card combo-card">
+ <div class="combo-step">STEP 1</div>
+ <h4>前測診斷 (Diagnostic Rubric)</h4>
+ <p>於課程第1~2週指派雙軸4維度標準任務（語文商業表達力 vs 數據與假設查核力），採4點量表規準精準定位學習者落點。</p>
+ </div>
+ <div class="card combo-card">
+ <div class="combo-step">STEP 2</div>
+ <h4>適應性鷹架 (Adaptive Scaffolding)</h4>
+ <p>依前測診斷結果分軌指派：Track 1（英文RCTF提示詞填空架構）vs Track 2（AI產出假設辨識與財務數據交叉檢核表）。</p>
+ </div>
+ <div class="card combo-card">
+ <div class="combo-step">STEP 3</div>
+ <h4>動態褪除 (3-Stage Fading)</h4>
+ <p>完整填空支援(階段1) -> 精簡為3大核心檢核提示(階段2) -> 學生自主獨立完成檢驗表(階段3)，循序漸進褪除鷹架以培植自主力。</p>
+ </div>
+ <div class="card combo-card">
+ <div class="combo-step">STEP 4</div>
+ <h4>成效驗證 (Pre/Post & Audit Log)</h4>
+ <p>實施對等難度B型個案後測（2名評分者獨立雙盲評分）+ 全學期提示詞修正歷程日誌(Iteration Log)之質性軌跡追蹤。</p>
+ </div>
+ </div>
+
+ 
+  <!-- EVALUATION INSTRUMENTS TYPOLOGY TABLE -->
+  <div class="eval-tools-card" id="evalToolsCard">
+    <div class="card-head-sm" style="margin-bottom:8px;">
+      <h4 style="font-size:17px; font-weight:700; color:var(--ink);">獲核定計畫 四大成效評量工具類型之採納率、勝率評等與實施要點</h4>
+      <span class="count-badge">近2年484件AI計畫工具對照</span>
+    </div>
+    <p style="font-size:13px; color:var(--ink-mute); margin-bottom:16px;">
+      大專校院教學實踐研究中審查委員最信賴之量化與質性評量工具全景比較，助您規避單一滿意度問卷之致命淘汰陷阱。
+    </p>
+    <div class="table-wrap">
+      <table class="eval-tools-table">
+        <thead>
+          <tr>
+            <th style="width:170px;">評量工具類型</th>
+            <th style="width:100px;">全臺採納率</th>
+            <th style="width:110px;">審查勝率評等</th>
+            <th style="width:32%;">審查委員評價與信賴度機制</th>
+            <th>計畫撰寫實施核心要點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>事前事後對等任務</strong><br><small style="color:var(--ink-mute);">(Pre/Post Equated Tasks)</small></td>
+            <td><span class="rubric-weight">25.6% (124案)</span></td>
+            <td><span class="p-tag" style="background:#dcfce7; color:#15803d; font-weight:700;">A+ (最受推崇)</span></td>
+            <td>具備客觀學術嚴謹度，能實質計算正規化能力增益分數(Gain Score)，有效排除工具熟練度干擾與霍桑效應。</td>
+            <td>設計同等難度之Task A與Task B，採行2名教師獨立雙盲評分，並檢驗評分者間信度(ICC ≥ 0.80)。</td>
+          </tr>
+          <tr>
+            <td><strong>多維客觀評量規準</strong><br><small style="color:var(--ink-mute);">(Analytic Rubrics)</small></td>
+            <td><span class="rubric-weight">18.2% (88案)</span></td>
+            <td><span class="p-tag" style="background:#e0f2fe; color:#0369a1; font-weight:700;">A (標準高分必備)</span></td>
+            <td>擺脫主觀給分爭議，將抽象專業能力轉化為具體行為錨定指標(Behavioral Anchors)，評審認可度極高。</td>
+            <td>參照AACSB商管認證四大核心能力，制定清晰4級分規準，包含假設查核度、數據真實性與商業決策深度。</td>
+          </tr>
+          <tr>
+            <td><strong>提示詞迭代歷程日誌</strong><br><small style="color:var(--ink-mute);">(Prompt Iteration Logs)</small></td>
+            <td><span class="rubric-weight">3.5% (17案)</span></td>
+            <td><span class="p-tag" style="background:#fef3c7; color:#92400e; font-weight:700;">A+ (極高鑑別度)</span></td>
+            <td>全臺極少數計畫採納之藍海工具！完整保存學生認知修正與反詰查核軌跡，直接佐證高階思維實質發生。</td>
+            <td>要求學生保存 [首輪質詢 → 辨識漏洞 → 修正條件 → 深度查核] 至少3輪日誌，佐證非盲目複製貼上代碼。</td>
+          </tr>
+          <tr>
+            <td><strong>心理·情緒與焦慮量表</strong><br><small style="color:var(--ink-mute);">(Anxiety / Self-Efficacy)</small></td>
+            <td><span class="rubric-weight">8.3% (40案)</span></td>
+            <td><span class="p-tag" style="background:#f3e8ff; color:#6b21a8; font-weight:700;">B+ (良好輔助指標)</span></td>
+            <td>量測學生面對新技術或外語發表時之心理門檻變化，具備情感維度價值，<strong>但絕不可單獨作為唯一成效指標</strong>。</td>
+            <td>引用標準化外語焦慮量表(FLCAS)或AI效能量表，與學業成就/個案任務雙軌並行，以「情感+認知」雙軸呈現。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  </div>
+
+ <!-- ========================================== -->
+ <!-- TAB 4: 全國大學排名與高教生態圈 -->
+ <!-- ========================================== -->
+ <div id="tab-schools" class="tab-content">
+ 
+ <section class="banner-card">
+ <div class="banner-content">
+ <span class="badge blue" id="schBannerBadge">INSTITUTIONAL ECOSYSTEM</span>
+ <h2 id="schBannerTitle">臺灣各大專校院 AI教學實踐研究排行與生態地圖</h2>
+ <p id="schBannerDesc">
+ 分析全臺逾百所大專校院中引領AI教學創新之<strong>Top 15領先大學</strong>，
+ 以及<strong>不同學校體系(私立綜合大學、國立頂大、科技大學)</strong>之AI研究發展取向。
+ </p>
+ </div>
+ </section>
+
+ <div class="grid-2" style="margin-top:24px;">
+ 
+ <div class="card">
+ <div class="card-head-sm">
+ <h4 id="schRankHead"> Top 15 大學校院 AI計畫核定排行</h4>
+ <span class="count-badge" id="schRankBadge">點擊長條圖可直接連動檢索</span>
+ </div>
+ <div id="barsSchoolRank" class="bars"><div class="bar-row" onclick="switchToExplorerWithSchool('淡江大學')">
+  <div class="bar-label"><span>淡江大學</span><span class="bar-count">28 (5.8%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:28.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchool('國立臺北科技大學')">
+  <div class="bar-label"><span>國立臺北科技大學</span><span class="bar-count">20 (4.1%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:20.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchool('銘傳大學')">
+  <div class="bar-label"><span>銘傳大學</span><span class="bar-count">16 (3.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:16.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchool('亞洲大學')">
+  <div class="bar-label"><span>亞洲大學</span><span class="bar-count">15 (3.1%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:15.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchool('國立中央大學')">
+  <div class="bar-label"><span>國立中央大學</span><span class="bar-count">14 (2.9%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:14.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchool('國立高雄科技大學')">
+  <div class="bar-label"><span>國立高雄科技大學</span><span class="bar-count">14 (2.9%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:14.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchool('世新大學')">
+  <div class="bar-label"><span>世新大學</span><span class="bar-count">11 (2.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill blue" style="width:11.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchool('東海大學')">
+  <div class="bar-label"><strong style="color:var(--primary);">東海大學 (本校)</strong><span class="bar-count" style="font-weight:700; color:var(--primary);">10 (2.1%)</span></div>
+  <div class="bar-track"><div class="bar-fill purple" style="width:10.0%;"></div></div>
+</div></div>
+ </div>
+
+ <div class="card">
+ <div class="card-head-sm">
+ <h4 id="schTypeHead"> 大專校院設立體系分布與特色</h4>
+ <span class="count-badge" id="schTypeBadge">點擊套用篩選</span>
+ </div>
+ <div id="barsSchoolTypeRank" class="bars"><div class="bar-row" onclick="switchToExplorerWithSchoolType('私立大學')">
+  <div class="bar-info"><span class="bar-name">私立大學</span><span class="bar-val">180 (37.2%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:100.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchoolType('公立大學')">
+  <div class="bar-info"><span class="bar-name">國立(公立)大學</span><span class="bar-val">142 (29.3%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:78.9%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchoolType('公立技專校院')">
+  <div class="bar-info"><span class="bar-name">公立技專校院</span><span class="bar-val">81 (16.7%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:45.0%;"></div></div>
+</div>
+<div class="bar-row" onclick="switchToExplorerWithSchoolType('私立技專校院')">
+  <div class="bar-info"><span class="bar-name">私立技專校院</span><span class="bar-val">78 (16.1%)</span></div>
+  <div class="bar-track"><div class="bar-fill emerald" style="width:43.3%;"></div></div>
+</div></div>
+ 
+ <div class="type-insights-grid" id="typeInsightsGrid" style="margin-top:20px;"></div>
+ </div>
+
+ </div>
+
+ 
+  <!-- TOP 15 SCHOOLS BENCHMARK TABLE -->
+  <div class="schools-detail-card" id="schoolsDetailCard">
+    <div class="card-head-sm" style="margin-bottom:8px;">
+      <h4 style="font-size:17px; font-weight:700; color:var(--ink);">全臺 AI計畫核定數 Top 15 領先大專校院 深入情報對照表</h4>
+      <span class="count-badge">近2年484案全數剖析</span>
+    </div>
+    <p style="font-size:13px; color:var(--ink-mute); margin-bottom:16px;">
+      揭示引領臺灣高教AI教學實踐研究之15所先鋒大學：主力學門、核心技術風格、研究設計盲點與本計畫撰寫參照關鍵。
+    </p>
+    <div class="table-wrap">
+      <table class="schools-detail-table">
+        <thead>
+          <tr>
+            <th style="width:60px;">排名</th>
+            <th style="width:140px;">大學校院</th>
+            <th style="width:90px;">設立體系</th>
+            <th style="width:75px;">核定件數</th>
+            <th style="width:170px;">主力學門領域</th>
+            <th style="width:230px;">核心AI技術與研究風格</th>
+            <th>計畫撰寫參照與超越策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="rubric-weight">1</span></td>
+            <td><strong>淡江大學</strong></td>
+            <td><span class="p-tag">私立大學</span></td>
+            <td><strong style="color:var(--primary); font-size:14px;">28</strong> 件</td>
+            <td style="font-size:12px; color:var(--ink-mute);">人文語文 · 外語 · 資訊</td>
+            <td style="font-size:12px;">ChatGPT語言寫作 · 語料庫翻譯 · 英語口說對話</td>
+            <td style="font-size:12px; color:#0f766e;">語言中心全校規模化導入，但偏重一般通識會話，專業商管深度不足</td>
+          </tr>
+          <tr>
+            <td><span class="rubric-weight">2</span></td>
+            <td><strong>國立臺北科技大學</strong></td>
+            <td><span class="p-tag">公立技專</span></td>
+            <td><strong style="color:var(--primary); font-size:14px;">20</strong> 件</td>
+            <td style="font-size:12px; color:var(--ink-mute);">工程 · 資工 · 工業設計</td>
+            <td style="font-size:12px;">專業代碼除錯 · 生成式3D彩現 · 電腦輔助製造</td>
+            <td style="font-size:12px; color:#0f766e;">技術實作強度極高，研究設計著重客觀技術指標，偏向工具性能測試</td>
+          </tr>
+          <tr style="background:#fdf4ff; font-weight:600;">
+            <td><span class="rubric-weight">10</span></td>
+            <td><strong>東海大學 (本校)</strong></td>
+            <td><span class="p-tag">私立大學</span></td>
+            <td><strong style="color:var(--primary); font-size:14px;">10</strong> 件</td>
+            <td style="font-size:12px; color:var(--ink-mute);">商業及管理 · 數位人文 · 建築</td>
+            <td style="font-size:12px;">商業決策模擬 · 適應性學習鷹架 · EMI跨國團隊協同</td>
+            <td style="font-size:12px; color:#0f766e;">私立頂尖綜合大學，具AACSB認證與GMBA全英語實踐基地，獨佔藍海優勢</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  </div>
+
+ <!-- ========================================== -->
+ <!-- TAB 5: 計畫檢索庫 -->
+ <!-- ========================================== -->
+ <div id="tab-explorer" class="tab-content">
+
+ <!-- MULTI-FILTER CONTROLS (SLACK DESIGN.MD OVERHAUL) -->
+  <section class="controls-panel">
+    <!-- TOP: Search & Quick Filters Bar -->
+    <div class="explorer-top-bar">
+      <div class="search-box-wrapper">
+        <svg class="search-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search" type="text" placeholder="搜尋學校、教授姓名、系所、計畫名稱、技術或關鍵字...">
+        <button id="clearSearchBtn" class="clear-search-btn" title="清除搜尋" style="display:none;">&times;</button>
+      </div>
+
+      <div class="quick-filter-pills">
+        <span class="quick-pill-label" id="quickFilterLabel">快速篩選：</span>
+        <button class="filter-pill active" data-filter="all" id="pillAll">全部 (484)</button>
+        <button class="filter-pill" data-filter="biz" id="pillBiz">商業及管理 (77)</button>
+        <button class="filter-pill" data-filter="emi" id="pillEmi">全英語EMI (19)</button>
+        <button class="filter-pill" data-filter="accuracy" id="pillAccuracy">準確度與事實查核 (30)</button>
+        <button class="filter-pill" data-filter="prepost" id="pillPrepost">成效事前事後測 (124)</button>
+      </div>
+    </div>
+
+    <!-- MIDDLE: 6-Column Dropdown Grid with Safe Span Labels -->
+    <div class="filters-grid">
+      <div class="filter-col">
+        <label for="year" class="filter-label"><span id="lblYear">年度</span></label>
+        <div class="select-container">
+          <select id="year">
+            <option value="all">全部年度 (484案)</option>
+            <option value="114">114年度 (353案)</option>
+            <option value="113">113年度 (131案)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-col">
+        <label for="domain" class="filter-label"><span id="lblDomain">學門領域</span></label>
+        <div class="select-container">
+          <select id="domain">
+            <option value="all">全部學門領域</option>
+            <option value="인문예술·디자인">人文藝術及設計 (85)</option>
+            <option value="상업 및 경영">商業及管理 (77)</option>
+            <option value="교육학문">教育 (67)</option>
+            <option value="교양·체육">通識(含體育) (60)</option>
+            <option value="공학학문">工程 (51)</option>
+            <option value="[전안]기술실작">技術實作專案 (40)</option>
+            <option value="의호·간호">醫護·護理 (32)</option>
+            <option value="사회·법정">社會(含法政) (27)</option>
+            <option value="민생·관광">民生·觀光餐旅 (20)</option>
+            <option value="수리·자연과학">數理·自然科學 (11)</option>
+            <option value="生技農科">生技農科 (8)</option>
+            <option value="[專案]情緒健康與福祉">情緒健康與福祉專案 (6)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-col">
+        <label for="type" class="filter-label"><span id="lblType">AI技術型態</span></label>
+        <div class="select-container">
+          <select id="type">
+            <option value="all">全部AI技術型態</option>
+            <option value="생성·창작">生成·創作 (GenAI)</option>
+            <option value="전공 도구·분석">專業工具·數據分析/程式</option>
+            <option value="대화·피드백">對話式家教·反饋/助教</option>
+            <option value="AI 리터러시">AI素養·倫理/思辨</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-col">
+        <label for="pedagogy" class="filter-label"><span id="lblPedagogy">教學法架構</span></label>
+        <div class="select-container">
+          <select id="pedagogy">
+            <option value="all">全部教學法架構</option>
+            <option value="강의·실습연계">講授·實作整合</option>
+            <option value="PBL·프로젝트">PBL問題/專題導向</option>
+            <option value="체험·게임화">體驗學習·遊戲化</option>
+            <option value="협력·동료학습">合作學習·同儕共創</option>
+            <option value="플립드·BOPPPS">翻轉課堂·BOPPPS</option>
+            <option value="EMI·다국어">EMI全英語·多語</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-col">
+        <label for="schoolType" class="filter-label"><span id="lblSchoolType">學校體系</span></label>
+        <div class="select-container">
+          <select id="schoolType">
+            <option value="all">全部學校體系</option>
+            <option value="私立大學">私立大學 (180)</option>
+            <option value="公立大學">公立(國立)大學 (142)</option>
+            <option value="公立技專校院">公立技專校院 (81)</option>
+            <option value="私立技專校院">私立技專校院 (78)</option>
+            <option value="軍警校院">軍警校院 (2)</option>
+            <option value="公立空中大學">公立空中大學 (1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-col">
+        <label for="download" class="filter-label"><span id="lblDownload">成果報告</span></label>
+        <div class="select-container">
+          <select id="download">
+            <option value="all">全部狀態</option>
+            <option value="可下載">● 可下載 (即時公開)</option>
+            <option value="延後公開">○ 延後公開 (保密保護)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM: Status & Reset Action Bar -->
+    <div class="filter-status-bar">
+      <div class="filter-status-left">
+        <span class="active-filter-indicator" id="activeFilterBadge">顯示全體專案</span>
+        <span class="filter-match-count" id="filterMatchCount">總計 484 案中符合 484 案</span>
+      </div>
+      <div class="filter-status-right">
+        <button id="resetBtn" class="btn-reset-pill" title="重設所有篩選條件">
+          <span class="reset-icon">↺</span>
+          <span id="resetBtnText">重設篩選</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+ <!-- RESULTS COUNT & PAGINATION -->
+ <div class="table-controls-bar">
+ <div id="resultCountText" class="result-text">顯示計畫總數</div>
+ <div class="pagination">
+ <button id="prevPage" class="btn-page">< 上一頁</button>
+ <span id="pageInfo">1 / 33</span>
+ <button id="nextPage" class="btn-page">下一頁 ></button>
+ </div>
+ </div>
+
+ <!-- MAIN EXPLORER TABLE -->
+ <div class="card" style="padding:0; overflow:hidden;">
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr id="explorerTableThead"><th style="width:70px;">年度</th>
+    <th style="width:130px;">學門領域</th>
+    <th style="width:200px;">學校 · 主持人</th>
+    <th>計畫名稱 (點擊展開詳細情報)</th>
+    <th style="width:140px;">AI技術 / 教學法</th>
+    <th style="width:110px;">成果報告</th></tr>
+ </thead>
+ <tbody id="explorerRows"><tr>
+      <td><span class="p-tag">114</span></td>
+      <td><span class="p-tag">通識(含體育)</span></td>
+      <td><strong>中信科技大學</strong><br><small style="color:var(--ink-mute);">陳玉崗 (飛機修護系)</small></td>
+      <td>
+        <span class="p-name" onclick="openModal('4CF9FA8E-8CB0-44AB-906F-34CEA111BF41')">生成式AI輔助創意發明教學：提升學習成效與創新能力之探討</span>
+      </td>
+      <td><span class="p-tag">生成·創作 (GenAI)</span><br><small style="color:var(--ink-mute);">講授·實作整合</small></td>
+      <td><span class="status-open">可下載</span></td>
+    </tr></tbody>
+ </table>
+ </div>
+ </div>
+
+ </div>
+
+ </main>
+
+ <!-- MODAL POPUP FOR PROJECT DETAILS -->
+ <div id="projectModal" class="modal-overlay" style="display:none;">
+ <div class="modal-card">
+ <div class="modal-head">
+ <span id="modalDomain" class="badge blue">學門領域</span>
+ <button id="closeModalBtn" class="modal-close">&times;</button>
+ </div>
+ <h3 id="modalTitle" class="modal-title">計畫名稱</h3>
+ <div class="modal-meta-grid">
+ <div class="modal-meta-item">
+ <span id="modalTeacherLabel">計畫主持人 (PI)</span>
+ <strong id="modalTeacher">-</strong>
+ </div>
+ <div class="modal-meta-item">
+ <span id="modalSchoolDeptLabel">任教大學 / 系所</span>
+ <strong id="modalSchoolDept">-</strong>
+ </div>
+ <div class="modal-meta-item">
+ <span id="modalYearLabel">執行年度 / 期程</span>
+ <strong id="modalYear">-</strong>
+ </div>
+ <div class="modal-meta-item">
+ <span id="modalDownloadLabel">報告公開狀態</span>
+ <strong id="modalDownload">-</strong>
+ </div>
+ </div>
+
+ <div class="modal-section">
+ <h4 id="modalTagsLabel"> 應用AI技術與教學法架構</h4>
+ <div id="modalTags" class="modal-tag-row"></div>
+ </div>
+
+ <div class="modal-section highlight-box">
+ <h4 id="modalInsightLabel"> 計畫撰寫參照情報 (Research Intelligence)</h4>
+ <p id="modalInsight">情報內容</p>
+ </div>
+
+ <div class="modal-foot">
+ <a id="modalTprLink" href="#" target="_blank" rel="noreferrer" class="btn-primary">教育部成果報告專區查詢 </a>
+ </div>
+ </div>
+ </div>
+
+ <footer>
+ <div class="footer-inner">
+ <span id="footerSource">中華民國教育部 教學實踐研究計畫 成果報告 (tpr.moe.edu.tw) 官方「AI相關專案」全數484件資料庫</span>
+ <span id="footerLab">TAIWAN MOE TPR PROPOSAL RESEARCH RADAR · <a href="https://itlab.thu.edu.tw" target="_blank" rel="noopener noreferrer">INNOVATION ANALYTICS LAB</a>, TUNGHAI UNIVERSITY</span>
+ </div>
+ </footer>
+
+ <script src="app.js?v=20261127h"></script>
+</body>
+</html>
