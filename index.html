@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261127r4">
+  <link rel="stylesheet" href="style.css?v=20261127r7">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
       <span class="tab-text" id="tab1Title">撰寫指南與特徵洞察</span>
     </button>
     <button class="tab-btn" type="button" data-tab="tab-business">
-      <span class="tab-text" id="tab2Title">商管(77件)與 EMI 剖析</span>
+      <span class="tab-text" id="tab2Title">學門與 EMI 深度剖析</span>
     </button>
     <button class="tab-btn" type="button" data-tab="tab-methods">
       <span class="tab-text" id="tab3Title">學門分布與 3D 主題群集</span>
@@ -61,7 +61,7 @@
     <div class="scope-banner" id="scopeBanner">
       <div class="scope-main">
         <span class="scope-pill" id="scopeBadge">資料口徑</span>
-        <span id="scopeText">本儀表板分析本地資料集 <code>tpr_ai_projects_113_114.json</code>（113–114年度以「AI」關鍵字擷取之 484 件核定計畫，擷取日 2026-11-25）。</span>
+        <span id="scopeText">113–114 學年度以「AI」關鍵字於教育部平台檢索之 484 件核定計畫（資料基準日：2026-11-25）。</span>
       </div>
       <details class="scope-details">
         <summary id="scopeMoreBtn">方法與限制說明</summary>
@@ -124,29 +124,40 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- TAB 2: BUSINESS (77) & EMI DEEP DIVE       -->
+    <!-- TAB 2: DOMAIN & EMI DEEP DIVE              -->
     <!-- ========================================== -->
     <section id="tab-business" class="tab-content">
       <div class="banner-card">
         <div class="banner-content">
-          <span class="badge blue" id="bizBannerBadge">BUSINESS &amp; MANAGEMENT + EMI</span>
-          <h2 id="bizBannerTitle">商業及管理學門 (77件) 與 EMI / 雙語計畫剖析</h2>
-          <p id="bizBannerDesc">依據原始學門欄位「商業及管理」統計共 77 件（占全體 484 件之 15.9%），自 113 年度 16 件成長至 114 年度 61 件。下方可依細部次領域與題名關鍵字即時篩選所有個案。</p>
+          <span class="badge blue" id="bizBannerBadge">ACADEMIC DOMAIN &amp; EMI EXPLORER</span>
+          <h2 id="bizBannerTitle">各學門深度剖析與 EMI / 雙語計畫探索</h2>
+          <p id="bizBannerDesc">任選教育部 15 個原始學門或全體 484 件，即時檢視年度變化、題名關鍵字分布、EMI 標籤概況與完整計畫清單。</p>
         </div>
       </div>
 
-      <div class="section-title-wrap">
-        <h3 id="bizSubHead">商管學門次領域分布（點擊卡片即時篩選下方清單）</h3>
-        <p id="bizSubSub">各次領域件數與年度成長均依 77 件商管資料即時計算</p>
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-head-sm">
+          <div>
+            <h4 id="bizSubHead">選擇分析學門（點擊快速切換或使用下拉選單）</h4>
+            <p class="card-sub" id="bizSubSub">所有指標、關鍵字統計與下方清單皆依所選學門即時計算</p>
+          </div>
+          <div class="inline-controls">
+            <select id="domDeepSelect" class="compact-select" aria-label="Select Academic Domain"></select>
+          </div>
+        </div>
+        <div class="quick-filter-pills" id="domQuickPills"></div>
+        <div class="grid-4" id="domKpiStrip" style="margin-top: 14px;"></div>
+        <div id="bizSubWrap" style="margin-top: 14px;" hidden>
+          <div class="quick-filter-pills" id="bizSubGrid"></div>
+        </div>
       </div>
-      <div class="grid-5" id="bizSubGrid"></div>
 
       <!-- EMI & KEYWORD CROSS SECTION -->
-      <div class="grid-2" style="margin-top: 24px;">
+      <div class="grid-2">
         <div class="card">
           <div class="card-head-sm">
-            <h4 id="bizKwHead">商管計畫題名關鍵字掃描 (77件中)</h4>
-            <span class="count-badge" id="bizKwBadge">點擊篩選商管清單</span>
+            <h4 id="bizKwHead">題名關鍵字掃描</h4>
+            <span class="count-badge" id="bizKwBadge">點擊篩選下方清單</span>
           </div>
           <div class="kw-chip-grid" id="bizKwChips"></div>
           <p class="method-insight" id="bizKwNote"></p>
@@ -155,22 +166,22 @@
         <div class="card">
           <div class="card-head-sm">
             <h4 id="emiCardHead">全英語 / EMI 與雙語相關計畫概況</h4>
-            <span class="count-badge" id="emiCardBadge">全體 vs 商管對照</span>
+            <span class="count-badge" id="emiCardBadge">探索標籤 vs 題名關鍵字</span>
           </div>
           <div class="emi-mini-stats" id="emiMiniStats"></div>
           <div class="emi-list-preview" id="emiBizList"></div>
         </div>
       </div>
 
-      <!-- BUSINESS PROJECTS TABLE -->
+      <!-- DOMAIN PROJECTS TABLE -->
       <div class="card" style="margin-top: 24px;">
         <div class="card-head-sm">
           <div>
-            <h4 id="bizTableHead">商管學門計畫清單</h4>
+            <h4 id="bizTableHead">學門計畫清單</h4>
             <p class="card-sub" id="bizTableSub">點擊計畫名稱可檢視完整後設資料與語意群集</p>
           </div>
           <div class="inline-controls">
-            <input id="bizSearch" type="search" class="compact-input" placeholder="篩選商管計畫、學校或教師...">
+            <input id="bizSearch" type="search" class="compact-input" placeholder="篩選計畫、學校或教師...">
             <select id="bizYearFilter" class="compact-select">
               <option value="all">全部年度</option>
               <option value="114">114年度</option>
@@ -531,15 +542,15 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <span id="footerSource">資料來源：中華民國教育部教學實踐研究計畫成果報告平台 (tpr.moe.edu.tw) · 本地快照 484 筆</span>
+      <span id="footerSource">資料來源：中華民國教育部教學實踐研究計畫成果報告平台 (tpr.moe.edu.tw) · 113–114年度 484 件</span>
       <span id="footerLab">TAIWAN MOE TPR AI RADAR · <a href="https://itlab.thu.edu.tw" target="_blank" rel="noopener noreferrer">INNOVATION ANALYTICS LAB</a>, TUNGHAI UNIVERSITY</span>
     </div>
   </footer>
 
-  <script src="data/projects_data.js?v=20261127r4"></script>
-  <script src="data/title_topics.js?v=20261127r4"></script>
-  <script src="topic_viz.js?v=20261127r4"></script>
-  <script src="sankey_viz.js?v=20261127r4"></script>
-  <script src="app.js?v=20261127r4"></script>
+  <script src="data/projects_data.js?v=20261127r7"></script>
+  <script src="data/title_topics.js?v=20261127r7"></script>
+  <script src="topic_viz.js?v=20261127r7"></script>
+  <script src="sankey_viz.js?v=20261127r7"></script>
+  <script src="app.js?v=20261127r7"></script>
 </body>
 </html>

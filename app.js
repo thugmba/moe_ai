@@ -19,6 +19,7 @@
 
   let currentLang = localStorage.getItem("tpr_lang") === "ko" ? "ko" : "zh";
   let currentTab = "tab-strategy";
+  let currentDeepDomain = "all";
   let currentBizSub = "all";
   let currentBizKw = "";
   let currentQuickFilter = "all";
@@ -238,8 +239,7 @@
     const y113 = allProjects.filter(p => p.y === 113).length;
     const y114 = allProjects.filter(p => p.y === 114).length;
     const growth = y113 ? (((y114 - y113) / y113) * 100).toFixed(1) : "0.0";
-    const bizCount = allProjects.filter(p => p.domain === "商業及管理").length;
-    const bizPct = ((bizCount / total) * 100).toFixed(1);
+    const domCount = new Set(allProjects.map(p => p.domain)).size;
     const schoolCount = new Set(allProjects.map(p => p.school)).size;
     const openCount = allProjects.filter(p => p.download === "可下載").length;
     const openPct = ((openCount / total) * 100).toFixed(1);
@@ -247,13 +247,13 @@
 
     const kpis = ko ? [
       { label: "수집 과제 총수", val: total, unit: "건", cls: "", sub: `113년 ${y113}건 → 114년 ${y114}건 (+${growth}%)` },
-      { label: "상업 및 경영 (원본 학문)", val: bizCount, unit: "건", cls: "c-blue", sub: `전체의 ${bizPct}% · 15개 학문 중 2위` },
+      { label: "원본 학문분야", val: domCount, unit: "개 분류", cls: "c-blue", sub: "인문예술 85 · 상업경영 77 · 교육 67" },
       { label: "표본 내 대학교 수", val: schoolCount, unit: "개교", cls: "c-purple", sub: "국·사립대, 과기대, 군경·방통대 포함" },
       { label: "보고서 즉시 다운로드", val: openCount, unit: "건", cls: "c-green", sub: `전체의 ${openPct}% (공개 유예 ${total - openCount}건)` },
       { label: "3D 의미 군집", val: clusterCount, unit: "개", cls: "c-amber", sub: "MiniLM 임베딩 · K-means k=8" }
     ] : [
       { label: "樣本計畫總數", val: total, unit: "件", cls: "", sub: `113年 ${y113}件 → 114年 ${y114}件 (+${growth}%)` },
-      { label: "商業及管理學門", val: bizCount, unit: "件", cls: "c-blue", sub: `占全體 ${bizPct}% · 15個原始學門第2` },
+      { label: "原始學門分類", val: domCount, unit: "類", cls: "c-blue", sub: "人文藝術 85 · 商管 77 · 教育 67" },
       { label: "樣本涵蓋校院", val: schoolCount, unit: "所", cls: "c-purple", sub: "含公私立大學、技專、軍警及空大" },
       { label: "即時可下載報告", val: openCount, unit: "件", cls: "c-green", sub: `占全體 ${openPct}% (延後公開 ${total - openCount}件)` },
       { label: "語意主題群集", val: clusterCount, unit: "群", cls: "c-amber", sub: "MiniLM 嵌入向量 · K-means k=8" }
@@ -432,7 +432,7 @@
                 const cnt = pairCounts.find(x => x.i === a && x.j === b)?.cnt || 0;
                 const isSel = (fi.key === keyA && fj.key === keyB) || (fj.key === keyA && fi.key === keyB);
                 const alpha = cnt ? (0.12 + 0.65 * (cnt / maxPair)).toFixed(2) : 0;
-                const style = cnt ? `background:rgba(74, 21, 75, ${alpha}); color:${cnt / maxPair > 0.55 ? "#fff" : "#1d1d1d"};` : "";
+                const style = cnt ? `background:rgba(74, 21, 75, ${alpha}); color:${cnt / maxPair > 0.72 ? "#fff" : "#1d1d1d"};` : "";
                 return `<td class="matrix-cell ${cnt === 0 ? "is-empty" : ""} ${isSel ? "is-selected" : ""}" style="${style}" data-mx-a="${fi.key}" data-mx-b="${fj.key}" title="${esc(shortFeat(fi))} × ${esc(shortFeat(fj))}: ${cnt}">${cnt}</td>`;
               }).join("")}
             </tr>
@@ -475,41 +475,92 @@
     `;
   }
 
-  // ================= TAB 2: BUSINESS & EMI =================
+  // ================= TAB 2: DOMAIN & EMI DEEP DIVE =================
   function renderTab2() {
     const ko = currentLang === "ko";
-    const bizProjects = allProjects.filter(p => p.domain === "商業及管理");
-    const y113 = bizProjects.filter(p => p.y === 113).length;
-    const y114 = bizProjects.filter(p => p.y === 114).length;
+    const domCounts = {};
+    for (const p of allProjects) domCounts[p.domain] = (domCounts[p.domain] || 0) + 1;
+    const sortedDoms = Object.entries(domCounts).sort((a, b) => b[1] - a[1]);
 
-    el("#bizSubGrid").innerHTML = BIZ_SUBS.map(sub => {
-      const list = sub.key === "all" ? bizProjects : bizProjects.filter(p => p.bizSub === sub.key);
-      const c113 = list.filter(p => p.y === 113).length;
-      const c114 = list.filter(p => p.y === 114).length;
-      const pct = ((list.length / bizProjects.length) * 100).toFixed(1);
-      const active = currentBizSub === sub.key ? "active" : "";
-      return `
-        <button type="button" class="biz-sub-card ${active}" data-biz-sub="${esc(sub.key)}">
-          <div class="biz-sub-top">
-            <span class="biz-sub-tag">${sub.key === "all" ? (ko ? "전체" : "全領域") : `${pct}%`}</span>
-            <span class="biz-sub-num">${list.length}</span>
-          </div>
-          <div class="biz-sub-title">${esc(ko ? sub.ko : sub.zh)}</div>
-          <div class="biz-sub-meta">113: ${c113} · 114: ${c114}</div>
-        </button>
-      `;
+    // Populate 15-domain dropdown
+    const sel = el("#domDeepSelect");
+    sel.innerHTML = `<option value="all">${ko ? `전체 학문 (${allProjects.length}건)` : `全部學門 (${allProjects.length}件)`}</option>` +
+      sortedDoms.map(([d, c]) => `<option value="${esc(d)}">${esc(translateDomain(d))} (${c})</option>`).join("");
+    sel.value = currentDeepDomain;
+
+    // Top 6 quick pills + All
+    const quickDoms = [["all", allProjects.length], ...sortedDoms.slice(0, 6)];
+    el("#domQuickPills").innerHTML = quickDoms.map(([d, c]) => {
+      const label = d === "all" ? (ko ? "전체" : "全部") : translateDomain(d);
+      const active = currentDeepDomain === d ? "active" : "";
+      return `<button type="button" class="filter-pill ${active}" data-deep-dom="${esc(d)}">${esc(label)} (${c})</button>`;
     }).join("");
 
-    el("#bizSubGrid").querySelectorAll(".biz-sub-card").forEach(btn => {
+    el("#domQuickPills").querySelectorAll("[data-deep-dom]").forEach(btn => {
       btn.addEventListener("click", () => {
-        currentBizSub = btn.dataset.bizSub;
+        currentDeepDomain = btn.dataset.deepDom;
+        currentBizSub = "all";
+        currentBizKw = "";
         renderTab2();
       });
     });
 
-    // Business Keyword chips
+    const domProjects = currentDeepDomain === "all"
+      ? allProjects
+      : allProjects.filter(p => p.domain === currentDeepDomain);
+
+    const y113 = domProjects.filter(p => p.y === 113).length;
+    const y114 = domProjects.filter(p => p.y === 114).length;
+    const yoyText = y113 > 0
+      ? `${y114 >= y113 ? "+" : ""}${(((y114 - y113) / y113) * 100).toFixed(1)}%`
+      : (y114 > 0 ? "NEW" : "0%");
+    const openCnt = domProjects.filter(p => p.download === "可下載").length;
+    const openPct = domProjects.length ? ((openCnt / domProjects.length) * 100).toFixed(1) : "0.0";
+    const schCnt = new Set(domProjects.map(p => p.school)).size;
+    const sharePct = ((domProjects.length / allProjects.length) * 100).toFixed(1);
+
+    el("#domKpiStrip").innerHTML = ko ? `
+      <div class="emi-stat-box"><span>선택 범위 과제 수</span><strong>${domProjects.length}건 <small style="font-size:12px; color:var(--ink-mute);">(${sharePct}%)</small></strong></div>
+      <div class="emi-stat-box"><span>연도별 추이 (113→114)</span><strong>${y113} → ${y114} <small style="font-size:12px; color:var(--semantic-success);">(${yoyText})</small></strong></div>
+      <div class="emi-stat-box"><span>보고서 즉시 다운로드</span><strong>${openCnt}건 <small style="font-size:12px; color:var(--ink-mute);">(${openPct}%)</small></strong></div>
+      <div class="emi-stat-box"><span>참여 대학 수</span><strong>${schCnt}개교</strong></div>
+    ` : `
+      <div class="emi-stat-box"><span>所選範圍計畫數</span><strong>${domProjects.length}件 <small style="font-size:12px; color:var(--ink-mute);">(${sharePct}%)</small></strong></div>
+      <div class="emi-stat-box"><span>年度變化 (113→114)</span><strong>${y113} → ${y114} <small style="font-size:12px; color:var(--semantic-success);">(${yoyText})</small></strong></div>
+      <div class="emi-stat-box"><span>即時可下載報告</span><strong>${openCnt}件 <small style="font-size:12px; color:var(--ink-mute);">(${openPct}%)</small></strong></div>
+      <div class="emi-stat-box"><span>涵蓋校院數</span><strong>${schCnt}所</strong></div>
+    `;
+
+    // Optional exploratory sub-domain filter when 商業及管理 is selected
+    const bizWrap = el("#bizSubWrap");
+    if (currentDeepDomain === "商業及管理") {
+      bizWrap.hidden = false;
+      el("#bizSubGrid").innerHTML =
+        `<span class="quick-pill-label">${ko ? "경영 세부(탐색):" : "商管次領域(探索)："}</span>` +
+        BIZ_SUBS.map(sub => {
+          const list = sub.key === "all" ? domProjects : domProjects.filter(p => p.bizSub === sub.key);
+          const active = currentBizSub === sub.key ? "active" : "";
+          return `<button type="button" class="filter-pill ${active}" data-biz-sub="${esc(sub.key)}">${esc(ko ? sub.ko : sub.zh)} (${list.length})</button>`;
+        }).join("");
+      el("#bizSubGrid").querySelectorAll("[data-biz-sub]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentBizSub = btn.dataset.bizSub;
+          renderTab2();
+        });
+      });
+    } else {
+      bizWrap.hidden = true;
+      currentBizSub = "all";
+    }
+
+    // Domain Keyword chips
+    const domDisplayName = currentDeepDomain === "all" ? (ko ? "전체 학문" : "全部學門") : translateDomain(currentDeepDomain);
+    el("#bizKwHead").textContent = ko
+      ? `${domDisplayName} 과제명 키워드 스캔 (${domProjects.length}건 중)`
+      : `${domDisplayName} 題名關鍵字掃描 (${domProjects.length}件中)`;
+
     el("#bizKwChips").innerHTML = BIZ_KEYWORDS.map(kw => {
-      const count = bizProjects.filter(p => matchesTerms(p, kw.terms)).length;
+      const count = domProjects.filter(p => matchesTerms(p, kw.terms)).length;
       const active = currentBizKw === kw.key ? "active" : "";
       return `
         <button type="button" class="kw-chip ${active}" data-biz-kw="${esc(kw.key)}">
@@ -527,79 +578,86 @@
     });
 
     el("#bizKwNote").textContent = ko
-      ? `경영학 총 ${bizProjects.length}건(113년 ${y113}건 → 114년 ${y114}건)의 제목 내 키워드 포함 건수입니다. 키워드를 누르면 아래 표가 즉시 필터링됩니다.`
-      : `統計商管 ${bizProjects.length} 件（113年 ${y113} 件 → 114年 ${y114} 件）題名中出現該字詞之件數；點擊上方膠囊可即時篩選下方商管清單。`;
+      ? `선택한 범위(${domDisplayName}, 총 ${domProjects.length}건)의 제목 내 키워드 포함 건수입니다. 키워드를 누르면 아래 표가 즉시 필터링됩니다.`
+      : `統計目前範圍（${domDisplayName}，共 ${domProjects.length} 件）題名中出現該字詞之件數；點擊膠囊可即時篩選下方清單。`;
 
-    // EMI mini stats
+    // EMI mini stats for selected domain vs overall
     const emiAll = allProjects.filter(p => p.isEmi);
-    const emiBiz = bizProjects.filter(p => p.isEmi);
-    const emiTitleAll = allProjects.filter(p => matchesTerms(p, ["emi", "全英語", "雙語"]));
+    const emiDom = domProjects.filter(p => p.isEmi);
+    const emiTitleDom = domProjects.filter(p => matchesTerms(p, ["emi", "全英語", "雙語"]));
 
     el("#emiMiniStats").innerHTML = ko ? `
-      <div class="emi-stat-box"><span>전체 EMI 태그</span><strong>${emiAll.length}건</strong></div>
-      <div class="emi-stat-box"><span>경영학 EMI 태그</span><strong>${emiBiz.length}건</strong></div>
-      <div class="emi-stat-box"><span>제목 내 EMI·이중언어</span><strong>${emiTitleAll.length}건</strong></div>
+      <div class="emi-stat-box"><span>전체 EMI 탐색 태그</span><strong>${emiAll.length}건</strong></div>
+      <div class="emi-stat-box"><span>선택 학문 EMI 태그</span><strong>${emiDom.length}건</strong></div>
+      <div class="emi-stat-box"><span>제목 내 EMI·이중언어</span><strong>${emiTitleDom.length}건</strong></div>
     ` : `
-      <div class="emi-stat-box"><span>全體 EMI 標籤</span><strong>${emiAll.length}件</strong></div>
-      <div class="emi-stat-box"><span>商管 EMI 標籤</span><strong>${emiBiz.length}件</strong></div>
-      <div class="emi-stat-box"><span>題名含 EMI/雙語</span><strong>${emiTitleAll.length}件</strong></div>
+      <div class="emi-stat-box"><span>全體 EMI 探索標籤</span><strong>${emiAll.length}件</strong></div>
+      <div class="emi-stat-box"><span>本學門 EMI 標籤</span><strong>${emiDom.length}件</strong></div>
+      <div class="emi-stat-box"><span>題名含 EMI/雙語</span><strong>${emiTitleDom.length}件</strong></div>
     `;
 
-    el("#emiBizList").innerHTML = emiBiz.map(p => `
-      <div class="emi-preview-row">
-        <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(p.name)}</button>
-        <span class="example-meta">${esc(p.school)} · ${esc(p.dept)} · ${p.y}</span>
-      </div>
-    `).join("");
+    const emiList = emiDom.length ? emiDom : emiTitleDom;
+    el("#emiBizList").innerHTML = emiList.length
+      ? emiList.slice(0, 5).map(p => `
+          <div class="emi-preview-row">
+            <button type="button" class="example-btn" data-open-id="${esc(p.id)}">${esc(p.name)}</button>
+            <span class="example-meta">${esc(p.school)} · ${esc(translateDomain(p.domain))} · ${p.y}</span>
+          </div>
+        `).join("")
+      : `<p class="example-meta">${ko ? "선택한 학문에 EMI 태그/키워드가 포함된 과제가 없습니다." : "所選學門目前無含 EMI 標籤或關鍵字之計畫。"}</p>`;
 
     renderBizTable();
   }
 
   function renderBizTable() {
     const ko = currentLang === "ko";
-    const bizProjects = allProjects.filter(p => p.domain === "商業及管理");
+    const domProjects = currentDeepDomain === "all"
+      ? allProjects
+      : allProjects.filter(p => p.domain === currentDeepDomain);
     const q = (el("#bizSearch").value || "").trim().toLowerCase();
     const yVal = el("#bizYearFilter").value || "all";
     const kwObj = BIZ_KEYWORDS.find(k => k.key === currentBizKw);
 
-    const list = bizProjects.filter(p => {
-      if (currentBizSub !== "all" && p.bizSub !== currentBizSub) return false;
+    const list = domProjects.filter(p => {
+      if (currentDeepDomain === "商業及管理" && currentBizSub !== "all" && p.bizSub !== currentBizSub) return false;
       if (yVal !== "all" && String(p.y) !== yVal) return false;
       if (kwObj && !matchesTerms(p, kwObj.terms)) return false;
       if (q) {
-        const hay = `${p.school} ${p.dept} ${p.teacher} ${p.name}`.toLowerCase();
+        const hay = `${p.school} ${p.dept} ${p.teacher} ${p.name} ${translateDomain(p.domain)}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
+    const domLabel = currentDeepDomain === "all" ? (ko ? "전체 학문" : "全部學門") : translateDomain(currentDeepDomain);
     el("#bizTableHead").textContent = ko
-      ? `경영학(商業及管理) 과제 목록 (${list.length} / ${bizProjects.length}건)`
-      : `商管學門核定計畫清單 (${list.length} / ${bizProjects.length}件)`;
+      ? `${domLabel} 과제 목록 (${list.length} / ${domProjects.length}건)`
+      : `${domLabel} 核定計畫清單 (${list.length} / ${domProjects.length}件)`;
 
+    const isBiz = currentDeepDomain === "商業及管理";
     el("#bizTableThead").innerHTML = ko ? `
       <th style="width:70px;">연도</th>
-      <th style="width:160px;">세부 분야(탐색)</th>
+      <th style="width:170px;">${isBiz ? "세부 분야(탐색)" : "원본 학문분야"}</th>
       <th style="width:185px;">대학 · 학과</th>
       <th style="width:120px;">연구자</th>
       <th>과제명</th>
       <th style="width:100px;">보고서</th>
     ` : `
       <th style="width:70px;">年度</th>
-      <th style="width:160px;">細部次領域(探索)</th>
+      <th style="width:170px;">${isBiz ? "細部次領域(探索)" : "原始學門"}</th>
       <th style="width:185px;">學校 · 系所</th>
       <th style="width:120px;">計畫主持人</th>
       <th>計畫名稱</th>
       <th style="width:100px;">成果報告</th>
     `;
 
-    el("#bizRows").innerHTML = list.length ? list.map(p => {
+    el("#bizRows").innerHTML = list.length ? list.slice(0, 120).map(p => {
       const subObj = BIZ_SUBS.find(s => s.key === p.bizSub);
-      const subLabel = subObj ? (ko ? subObj.ko : subObj.zh) : "-";
+      const col2 = isBiz ? (subObj ? (ko ? subObj.ko : subObj.zh) : "-") : translateDomain(p.domain);
       return `
         <tr>
           <td><span class="p-tag">${p.y}</span></td>
-          <td><span class="p-tag sub">${esc(subLabel)}</span></td>
+          <td><span class="p-tag sub">${esc(col2)}</span></td>
           <td><strong>${esc(p.school)}</strong><br><small style="color:var(--ink-mute);">${esc(p.dept)}</small></td>
           <td>${esc(p.teacher)} <small style="color:var(--ink-mute);">${esc(p.title)}</small></td>
           <td><button type="button" class="p-name" data-open-id="${esc(p.id)}">${esc(p.name)}</button></td>
@@ -702,7 +760,7 @@
       btn.addEventListener("click", () => {
         resetExplorerFilters(true);
         el("#domain").value = btn.dataset.jumpDomain;
-        switchTab("tab-explorer");
+        switchTab("tab-explorer", true);
         applyFilters();
       });
     });
@@ -734,7 +792,7 @@
       btn.addEventListener("click", () => {
         resetExplorerFilters(true);
         el("#type").value = btn.dataset.jumpType;
-        switchTab("tab-explorer");
+        switchTab("tab-explorer", true);
         applyFilters();
       });
     });
@@ -780,7 +838,7 @@
       btn.addEventListener("click", () => {
         resetExplorerFilters(true);
         el("#domain").value = btn.dataset.jumpDomain;
-        switchTab("tab-explorer");
+        switchTab("tab-explorer", true);
         applyFilters();
       });
     });
@@ -824,7 +882,7 @@
                   const cnt = row.get(k).length;
                   const isSel = selectedClusterHeat && selectedClusterHeat.clusterId === t.id && selectedClusterHeat.domainKey === k;
                   const alpha = cnt ? (0.14 + 0.68 * (cnt / maxClDom)).toFixed(2) : 0;
-                  const style = cnt ? `background:rgba(18, 100, 163, ${alpha}); color:${cnt / maxClDom > 0.52 ? "#fff" : "#1d1d1d"};` : "";
+                  const style = cnt ? `background:rgba(18, 100, 163, ${alpha}); color:${cnt / maxClDom > 0.72 ? "#fff" : "#1d1d1d"};` : "";
                   return `<td class="matrix-cell ${cnt === 0 ? "is-empty" : ""} ${isSel ? "is-selected" : ""}" style="${style}" data-cl-id="${t.id}" data-cl-dom="${esc(k)}" title="${ko ? `군집 ${t.id + 1}` : `群集 ${t.id + 1}`} × ${esc(colLabel(k))}: ${cnt}">${cnt}</td>`;
                 }).join("")}
               </tr>
@@ -899,7 +957,7 @@
       btn.addEventListener("click", () => {
         resetExplorerFilters(true);
         el("#schoolType").value = btn.dataset.jumpSt;
-        switchTab("tab-explorer");
+        switchTab("tab-explorer", true);
         applyFilters();
       });
     });
@@ -984,7 +1042,7 @@
                 const val = schHeatMode === "pct" ? Number(pct) : cnt;
                 const ratio = val / maxCellVal;
                 const alpha = cnt ? (0.14 + 0.68 * ratio).toFixed(2) : 0;
-                const style = cnt ? `background:rgba(0, 122, 90, ${alpha}); color:${ratio > 0.52 ? "#fff" : "#1d1d1d"};` : "";
+                const style = cnt ? `background:rgba(0, 122, 90, ${alpha}); color:${ratio > 0.72 ? "#fff" : "#1d1d1d"};` : "";
                 const label = schHeatMode === "pct" ? `${pct}%` : `${cnt}`;
                 return `<td class="matrix-cell ${cnt === 0 ? "is-empty" : ""}" style="${style}" data-st-heat="${esc(st)}" data-dom-heat="${esc(c)}" title="${esc(translateSchoolType(st))} × ${esc(colTitle(c))}: ${cnt} (${pct}%)">${label}</td>`;
               }).join("")}
@@ -1002,7 +1060,7 @@
         resetExplorerFilters(true);
         el("#schoolType").value = st;
         if (dk !== OTHER_D) el("#domain").value = dk;
-        switchTab("tab-explorer");
+        switchTab("tab-explorer", true);
         applyFilters();
       });
     });
@@ -1155,7 +1213,7 @@
 
   function switchToExplorerWithSearch(q) {
     resetExplorerFilters(true);
-    switchTab("tab-explorer");
+    switchTab("tab-explorer", true);
     if (el("#search")) el("#search").value = q;
     if (el("#clearSearchBtn")) el("#clearSearchBtn").hidden = !q;
     applyFilters();
@@ -1313,12 +1371,12 @@
       brandSub: "대만 교육부 교학실천연구 · 113–114년도 AI 검색 표본 (484건) 분석 대시보드",
       dataTag: `표본: 113–114년도 · ${allProjects.length}건`,
       tab1Title: "작성 가이드 · 특징 인사이트",
-      tab2Title: "경영(77건) · EMI 분석",
+      tab2Title: "학문별 · EMI 심층 분석",
       tab3Title: "학문 분포 · 3D 주제 군집",
       tab4Title: "전국 대학 · 기관 생태계",
       tab5Title: `과제 검색 (${allProjects.length}건)`,
       scopeBadge: "자료 범위",
-      scopeText: "본 대시보드는 로컬 스냅샷 <code>tpr_ai_projects_113_114.json</code>(113–114년도 ‘AI’ 키워드 검색 선정과제 484건, 2026-11-25 수집)을 분석합니다.",
+      scopeText: "113–114학년도 대만 교육부 포털에서 ‘AI’ 키워드로 검색된 선정과제 484건(자료 기준일: 2026-11-25)을 분석합니다.",
       scopeMoreBtn: "분석 기준 및 한계 보기",
       scopeMoreText: "본 자료는 ‘AI’ 키워드 검색으로 추출된 선정과제 표본(제목에 AI가 없는 1건 포함)이며, 전체 교학실천연구 과제나 미선정 과제·심사 점수를 포함하지 않습니다. 따라서 선정률이나 심사 선호를 직접 추론할 수 없습니다. AI 유형·교수법·EMI 태그는 탐색적 후속 분류이며, 제목 키워드 집계는 동의어·약어에 따라 누락될 수 있습니다.",
       stratBannerBadge: "PROPOSAL DESIGN & EVIDENCE EXPLORER",
@@ -1331,17 +1389,16 @@
       featDomainLabel: "비교 학문:",
       cooccurHead: "제목 특징 조합 교차 조회 (Co-occurrence)",
       cooccurSub: "두 가지 특징을 동시에 포함한 과제 수와 사례를 확인합니다 (낮은 건수는 표기 차이의 영향을 받습니다)",
-      bizBannerBadge: "BUSINESS & MANAGEMENT + EMI",
-      bizBannerTitle: "상업 및 경영학(77건) · EMI / 이중언어 심층 탐색",
-      bizBannerDesc: "원본 학문분야 ‘商業及管理’ 77건(전체 484건 중 15.9%)의 연도별 추이(113년 16건 → 114년 61건)와 탐색적 세부 분야·제목 키워드를 실시간 필터링합니다.",
-      bizSubHead: "경영학 세부 분야 (탐색 분류 · 카드 클릭 시 필터)",
-      bizSubSub: "세부 분야 및 EMI 태그는 후속 탐색 분류이며, 77건 총수와 연도 분포는 교육부 원자료 기준입니다",
-      bizKwHead: "경영학 과제명 키워드 스캔 (77건 중)",
+      bizBannerBadge: "ACADEMIC DOMAIN &amp; EMI EXPLORER",
+      bizBannerTitle: "학문분야별 심층 분석 · EMI / 이중언어 탐색",
+      bizBannerDesc: "교육부 원본 15개 학문분야 또는 전체 484건 중 원하는 분야를 선택해 연도별 추이, 제목 키워드, EMI 현황 및 과제 목록을 실시간으로 탐색합니다.",
+      bizSubHead: "분석할 학문분야 선택 (빠른 버튼 또는 드롭다운)",
+      bizSubSub: "모든 지표, 키워드 빈도 및 하단 목록은 선택한 학문 기준으로 실시간 계산됩니다",
       bizKwBadge: "클릭하여 하단 표 필터",
       emiCardHead: "전영어(EMI) · 이중언어 관련 과제 현황",
       emiCardBadge: "탐색 태그 vs 제목 검색",
-      bizTableSub: "과제명을 클릭하면 상세 정보 모달이 열립니다",
-      bizSearchPh: "경영학 과제명, 대학명, 연구자 검색...",
+      bizTableSub: "과제명을 클릭하면 상세 정보 모달이 열립니다 (최대 120건 미리보기, 전체는 검색 탭 이용)",
+      bizSearchPh: "과제명, 대학명, 연구자 검색...",
       methBannerBadge: "DOMAIN LANDSCAPE &amp; SEMANTIC EMBEDDINGS",
       methBannerTitle: "원본 학문분야 분포 (15개 분류) 및 3D 과제명 의미 군집",
       methBannerDesc: "먼저 교육부 원본 학문분야별 건수 분포를 확인하고, 이어서 다국어 문장 임베딩과 K-means(k=8) 3D PCA 지도로 과제 제목의 의미 군집을 탐색합니다.",
@@ -1400,18 +1457,18 @@
       modalTagsLabel: "탐색적 분류 및 의미 군집",
       modalInsightLabel: "자료 활용 안내",
       modalTprLink: "교육부 성과 포털에서 원문 검색 ↗",
-      footerSource: "출처: 대만 교육부 교학실천연구 성과보고서 포털 (tpr.moe.edu.tw) · 로컬 스냅샷 484건"
+      footerSource: "출처: 대만 교육부 교학실천연구 성과보고서 포털 (tpr.moe.edu.tw) · 113–114년도 484건"
     } : {
       brandTitle: "TAIWAN MOE <b>TPR AI RADAR</b>",
       brandSub: "教育部教學實踐研究計畫 · 113–114年度 AI 關鍵字樣本 (484件) 分析儀表板",
       dataTag: `樣本：113–114年度 · ${allProjects.length}件`,
       tab1Title: "撰寫指南與特徵洞察",
-      tab2Title: "商管(77件)與 EMI 剖析",
+      tab2Title: "學門與 EMI 深度剖析",
       tab3Title: "學門分布與 3D 主題群集",
       tab4Title: "全國大學與機構生態",
       tab5Title: `計畫檢索庫 (${allProjects.length}件)`,
       scopeBadge: "資料口徑",
-      scopeText: "本儀表板分析本地資料集 <code>tpr_ai_projects_113_114.json</code>（113–114年度以「AI」關鍵字擷取之 484 件核定計畫，擷取日 2026-11-25）。",
+      scopeText: "113–114 學年度以「AI」關鍵字於教育部平台檢索之 484 件核定計畫（資料基準日：2026-11-25）。",
       scopeMoreBtn: "方法與限制說明",
       scopeMoreText: "此樣本僅含「AI」關鍵字檢索所得之獲核定計畫（含 1 件題名未直接含 AI 字串之紀錄），不代表全體教學實踐研究計畫，亦不含未獲核定案件或審查評分，無法直接推論通過率。AI 類型、教學法與 EMI 標籤為後設探索分類；題名關鍵字統計可能遺漏同義詞或英文縮寫。",
       stratBannerBadge: "PROPOSAL DESIGN &amp; EVIDENCE EXPLORER",
@@ -1424,17 +1481,16 @@
       featDomainLabel: "比較學門：",
       cooccurHead: "特徵組合交叉查詢 (Co-occurrence Explorer)",
       cooccurSub: "比較兩種題名特徵同時出現的計畫件數與案例（低件數受題名表述影響，請搭配原文與文獻判讀）",
-      bizBannerBadge: "BUSINESS &amp; MANAGEMENT + EMI",
-      bizBannerTitle: "商業及管理學門 (77件) 與 EMI / 雙語計畫剖析",
-      bizBannerDesc: "依據原始學門欄位「商業及管理」統計共 77 件（占全體 484 件之 15.9%），自 113 年度 16 件成長至 114 年度 61 件。下方可依探索性次領域與題名關鍵字篩選個案。",
-      bizSubHead: "商管學門次領域分布（探索分類 · 點擊卡片篩選）",
-      bizSubSub: "次領域與 EMI 標籤屬後設探索分類；77 件總數與年度分布則取自教育部原始資料",
-      bizKwHead: "商管計畫題名關鍵字掃描 (77件中)",
-      bizKwBadge: "點擊篩選商管清單",
+      bizBannerBadge: "ACADEMIC DOMAIN &amp; EMI EXPLORER",
+      bizBannerTitle: "各學門深度剖析與 EMI / 雙語計畫探索",
+      bizBannerDesc: "任選教育部 15 個原始學門或全體 484 件，即時檢視年度變化、題名關鍵字分布、EMI 標籤概況與完整計畫清單。",
+      bizSubHead: "選擇分析學門（點擊快速切換或使用下拉選單）",
+      bizSubSub: "所有指標、關鍵字統計與下方清單皆依所選學門即時計算",
+      bizKwBadge: "點擊篩選下方清單",
       emiCardHead: "全英語 / EMI 與雙語相關計畫概況",
       emiCardBadge: "探索標籤 vs 題名關鍵字",
-      bizTableSub: "點擊計畫名稱可檢視完整後設資料與語意群集",
-      bizSearchPh: "篩選商管計畫、學校或教師...",
+      bizTableSub: "點擊計畫名稱可檢視完整後設資料與語意群集（最多顯示前 120 筆，完整分頁請至檢索庫）",
+      bizSearchPh: "篩選計畫、學校或教師...",
       methBannerBadge: "DOMAIN LANDSCAPE &amp; SEMANTIC EMBEDDINGS",
       methBannerTitle: "教育部原始學門分布 (15類) 與 3D 題名語意群集",
       methBannerDesc: "先依教育部原始「學門名稱」掌握各領域件數多寡，再以多語言句向量模型與 K-means (k=8) 探索 484 件計畫題名之語意聚類結構。",
@@ -1493,7 +1549,7 @@
       modalTagsLabel: "探索性分類與語意群集",
       modalInsightLabel: "資料檢索參考提示",
       modalTprLink: "前往教育部成果專區查詢 ↗",
-      footerSource: "資料來源：中華民國教育部教學實踐研究計畫成果報告平台 (tpr.moe.edu.tw) · 本地快照 484 筆"
+      footerSource: "資料來源：中華民國教育部教學實踐研究計畫成果報告平台 (tpr.moe.edu.tw) · 113–114年度 484 件"
     };
 
     el("#brandTitle").innerHTML = copy.brandTitle;
@@ -1506,7 +1562,7 @@
       "scopeBadge", "scopeMoreBtn", "scopeMoreText",
       "stratBannerTitle", "stratBannerDesc", "stratFrameworkHead", "stratFrameworkSub",
       "featHead", "featSub", "featDomainLabel", "cooccurHead", "cooccurSub",
-      "bizBannerTitle", "bizBannerDesc", "bizSubHead", "bizSubSub", "bizKwHead", "bizKwBadge",
+      "bizBannerTitle", "bizBannerDesc", "bizSubHead", "bizSubSub", "bizKwBadge",
       "emiCardHead", "emiCardBadge", "bizTableSub",
       "methBannerBadge", "methBannerTitle", "methBannerDesc", "topicVizTitle", "topicVizSub",
       "vizReset", "clustersHead", "clustersSub", "domainChartHead", "domainChartBadge",
@@ -1575,12 +1631,15 @@
     applyFilters();
   }
 
-  function switchTab(tabId) {
+  function switchTab(tabId, scrollTop = false) {
     currentTab = tabId;
     els(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
     els(".tab-content").forEach(c => c.classList.toggle("active", c.id === tabId));
     if (tabId === "tab-methods" && window.TopicViz) {
       window.TopicViz.redraw();
+    }
+    if (scrollTop && typeof window.scrollTo === "function") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
@@ -1605,6 +1664,12 @@
     el("#pairSelectB").addEventListener("change", renderFeatureExplorer);
 
     // Tab 2 controls
+    el("#domDeepSelect").addEventListener("change", () => {
+      currentDeepDomain = el("#domDeepSelect").value;
+      currentBizSub = "all";
+      currentBizKw = "";
+      renderTab2();
+    });
     el("#bizSearch").addEventListener("input", renderBizTable);
     el("#bizYearFilter").addEventListener("change", renderBizTable);
 
@@ -1733,7 +1798,7 @@
   if (window.SankeyViz) {
     window.SankeyViz.init(el("#sankeyWrap"), el("#sankeyReadout"), (school, domain) => {
       resetExplorerFilters(true);
-      switchTab("tab-explorer");
+      switchTab("tab-explorer", true);
       el("#search").value = school;
       el("#clearSearchBtn").hidden = false;
       if (domain) el("#domain").value = domain;
